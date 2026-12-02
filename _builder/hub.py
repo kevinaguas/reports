@@ -2,7 +2,8 @@
 
 Usage (from the repo root):  python3 _builder/hub.py [out.html]
 Reads every <slug>/data.json, computes the same value range and most-likely value
-the report template does (Anchor + Supporting comps, time-adjusted), and writes a
+the report template does (Anchor + Supporting comps, time-adjusted plus any
+per-comp feature adjustments), and writes a
 self-contained HTML page (default /home/claude/cma-hub.html). That page is published
 as Kevin's "CMA Hub" Claude artifact; it is not served on reports.househackusa.com.
 Optional data.json field report.neighborhood overrides the auto-detected area name.
@@ -45,7 +46,7 @@ for f in sorted(glob.glob(os.path.join(root, "*", "data.json"))):
 
     def adj(c):
         months = max(0, (asof - d(c["soldDate"])).days / 30.4375)
-        return c["soldPrice"] * (1 + APP["rate"] * months / 12)
+        return c["soldPrice"] * (1 + APP["rate"] * months / 12) + sum((a.get("amount") or 0) for a in (c.get("adjustments") or []))
 
     core = [c for c in R["sold"] if c.get("role") in ("Anchor comp", "Supporting") and c.get("soldPrice")]
     vals = [adj(c) for c in core]
