@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>CMA Hub | Kevin Waters</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,25 +37,58 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:30px;margin:0}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
 td a{color:var(--blue);font-weight:600;text-decoration:none}.tblwrap{overflow-x:auto}
+.for{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .foot{color:var(--muted);font-size:12px;margin-top:24px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 </style></head>
 <body><div class="wrap">
 <div class="head"><div><h1>CMA Hub</h1>
-<div class="sub">Every 2 to 4 unit CMA report built for Kevin Waters &middot; The Axon Group &middot; eXp Realty</div></div>
+<div class="sub">Every 2 to 4 unit CMA report by Kevin Waters &middot; The Axon Group &middot; eXp Realty</div></div>
 <button class="theme" id="theme" aria-label="Toggle light or dark mode"></button></div>
 <div class="stats" id="stats"></div>
 <div class="bar">
-  <input id="q" placeholder="Search address, neighborhood, ZIP or client" autocomplete="off">
+  <input id="q" placeholder="Search address, neighborhood or ZIP" autocomplete="off">
   <select id="mode"><option value="">All reports</option><option value="buyer">Buyer CMAs</option><option value="seller">Seller CMAs</option></select>
   <select id="view"><option value="cards">Cards</option><option value="table">Table</option></select>
 </div>
 <div id="out"></div>
-<div class="foot">Values are the time-adjusted range and most-likely value shown in each live report, as of the report date. Updated __UPDATED__.</div>
+<div class="foot">Values are the time-adjusted range and most-likely value shown in each live report, as of the report date. Loaded live from each report <span id="loaded"></span>.</div>
 </div><div class="toast" id="toast"></div>
 <script>
 (function(){let th;try{th=localStorage.getItem('cmaHubTheme')}catch(_){}if(!th)th=matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=th;})();
-const ROWS = /*ROWS*/;
+let ROWS = [];
+const BASE = location.origin + "/";
+const ts = () => "?t=" + Date.now();
+function areaOf(m) {
+  if (m.neighborhood) return m.neighborhood;
+  const a = m.appreciation || {}; let x = (a.label || "").match(/\bin ([A-Z][A-Za-z .'-]+)$/); if (x) return x[1].trim();
+  x = (a.source || "").match(/\(([A-Z][A-Za-z .'-]+)\)/); if (x) return x[1].trim();
+  x = (a.source || "").match(/\bin ([A-Z][A-Za-z .'-]+?)(,| down| up|$)/); return x ? x[1].trim() : "";
+}
+function rowOf(slug, R) {
+  const M = R.report, S = R.subject, APP = M.appreciation, asOf = new Date(APP.asOf + "T12:00:00");
+  const adj = c => { const mo = Math.max(0, (asOf - new Date(c.soldDate + "T12:00:00")) / (86400000 * 30.4375));
+    return c.soldPrice * (1 + APP.rate * mo / 12) + (c.adjustments || []).reduce((a, b) => a + (b.amount || 0), 0); };
+  const core = R.sold.filter(c => (c.role === "Anchor comp" || c.role === "Supporting") && c.soldPrice), vals = core.map(adj);
+  const r5 = v => Math.round(v / 5000) * 5000, u = S.unitRows || [], rep = u.filter(x => x.rent).length;
+  const an = R.sold.find(c => c.role === "Anchor comp");
+  return { slug, url: BASE + slug + "/", title: M.title, address: S.address, zip: S.zip, area: areaOf(M), prepared: M.prepared, asOf: APP.asOf,
+    hasName: !!M.preparedFor, mode: M.mode || "buyer", mls: S.mls, type: S.type, units: S.units, unitsLabel: S.unitsLabel, beds: S.beds, baths: S.baths,
+    listPrice: S.listPrice, low: vals.length ? r5(Math.min(...vals)) : null, high: vals.length ? r5(Math.max(...vals)) : null,
+    mid: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null, rate: APP.rate,
+    rent: u.reduce((a, x) => a + (x.rent || 0), 0), rentFull: u.length > 0 && rep === u.length, rentAny: rep > 0,
+    soldCount: R.sold.length, activeCount: (R.actives || []).length, anchor: an && {address: an.address}, medianNear: (M.market || {}).medianNear };
+}
+async function load() {
+  $("#out").innerHTML = `<div class="empty">Loading reports...</div>`;
+  try {
+    const slugs = await (await fetch(BASE + "reports.json" + ts(), {cache: "no-store"})).json();
+    const res = await Promise.all(slugs.map(s => fetch(BASE + s + "/data.json" + ts(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(d => d && rowOf(s, d)).catch(() => null)));
+    ROWS = res.filter(Boolean).sort((a, b) => a.asOf < b.asOf ? 1 : -1);
+    $("#loaded").textContent = new Date().toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+    stats(); render();
+  } catch (e) { $("#out").innerHTML = `<div class="empty">Could not load reports. Refresh the page to try again.</div>`; }
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = n => n == null ? "n/a" : "$" + Math.round(n).toLocaleString();
@@ -76,7 +109,7 @@ function stats() {
 }
 function filtered() {
   const q = $("#q").value.trim().toLowerCase(), md = $("#mode").value;
-  return ROWS.filter(r => (!md || r.mode === md) && (!q || [r.title, r.address, r.area, r.zip, r.preparedFor, r.mls].join(" ").toLowerCase().includes(q)));
+  return ROWS.filter(r => (!md || r.mode === md) && (!q || [r.title, r.address, r.area, r.zip, r.mls].join(" ").toLowerCase().includes(q)));
 }
 function card(r) {
   const v = vsML(r), lw = r.mode === "seller" ? "Suggested list" : "List price";
@@ -88,21 +121,22 @@ function card(r) {
     <div><span>${lw}</span><b>${money(r.listPrice)}</b></div>
     <div><span>${lw} vs. most likely</span><b class="${v.c}">${v.t}</b></div>
     <div><span>Prepared</span><b>${esc(r.prepared)}</b></div>
-    <div><span>Prepared for</span><b>${esc(r.preparedFor) || "General"}</b></div>
+    <div><span>Neighborhood median</span><b>${money(r.medianNear)}</b></div>
     <div><span>Market change used</span><b>${pct(r.rate)}/yr</b></div>
     <div><span>Rent-to-price</span><b>${rtp(r)}</b></div>
     <div><span>Anchor comp</span><b>${r.anchor ? esc(r.anchor.address.replace(/ (Avenue|Street)$/, "")) : "n/a"}</b></div>
     <div><span>Comps / competing</span><b>${r.soldCount} sold &middot; ${r.activeCount} active</b></div>
   </div>
-  <div class="btns"><a class="btn p" href="${r.url}" target="_blank" rel="noopener">Open report</a><button class="btn s" data-copy="${r.url}">Copy link</button></div>
+  <input class="for" placeholder="Buyer name for the shared link (optional)" autocomplete="off">
+  <div class="btns"><a class="btn p" href="${r.url}" target="_blank" rel="noopener">Open report</a><button class="btn s" data-copy="${r.url}" data-named="${r.hasName ? 1 : ""}">Copy link</button></div>
   </div>`;
 }
-const COLS = [["title","Property"],["area","Area"],["mode","Type"],["asOf","Prepared"],["preparedFor","For"],["listPrice","List"],["low","Range"],["mid","Most likely"],["vs","List vs. ML"],["rate","Mkt/yr"]];
+const COLS = [["title","Property"],["area","Area"],["mode","Type"],["asOf","Prepared"],["listPrice","List"],["low","Range"],["mid","Most likely"],["vs","List vs. ML"],["rate","Mkt/yr"]];
 function table(rs) {
   const val = (r, c) => c === "vs" ? (vsML(r).d ?? 0) : r[c];
   rs = rs.slice().sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
   return `<div class="tblwrap"><table><thead><tr>${COLS.map(([c, l]) => `<th data-k="${c}">${l}${sortKey === c ? (sortDir > 0 ? " &#9650;" : " &#9660;") : ""}</th>`).join("")}<th></th></tr></thead><tbody>${
-    rs.map(r => { const v = vsML(r); return `<tr><td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.title)}</a></td><td>${esc(r.area)}</td><td>${r.mode === "seller" ? "Seller" : "Buyer"}</td><td>${fmtD(r.asOf)}</td><td>${esc(r.preparedFor) || "General"}</td><td>${k(r.listPrice)}</td><td>${k(r.low)} to ${k(r.high)}</td><td><b>${money(r.mid)}</b></td><td class="${v.c}">${v.t}</td><td>${pct(r.rate)}</td><td><button class="btn s" style="padding:6px 10px" data-copy="${r.url}">Copy link</button></td></tr>`; }).join("")
+    rs.map(r => { const v = vsML(r); return `<tr><td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.title)}</a></td><td>${esc(r.area)}</td><td>${r.mode === "seller" ? "Seller" : "Buyer"}</td><td>${fmtD(r.asOf)}</td><td>${k(r.listPrice)}</td><td>${k(r.low)} to ${k(r.high)}</td><td><b>${money(r.mid)}</b></td><td class="${v.c}">${v.t}</td><td>${pct(r.rate)}</td><td><button class="btn s" style="padding:6px 10px" data-copy="${r.url}" data-named="${r.hasName ? 1 : ""}">Copy link</button></td></tr>`; }).join("")
   }</tbody></table></div>`;
 }
 function render() {
@@ -113,9 +147,10 @@ function render() {
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1600); }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-copy]");
-  if (b) { const u = b.dataset.copy;
-    const fallback = () => { const t = document.createElement("textarea"); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast("Link copied"); } catch (_) { toast(u); } t.remove(); };
-    try { navigator.clipboard.writeText(u).then(() => toast("Link copied"), fallback); } catch (_) { fallback(); } return; }
+  if (b) { const card = b.closest(".card"), nm = card ? card.querySelector(".for").value.trim() : "";
+    const u = b.dataset.copy + (nm ? "?for=" + encodeURIComponent(nm) : b.dataset.named ? "?for=" : "");
+    const fallback = () => { const t = document.createElement("textarea"); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast(nm ? "Link for " + nm + " copied" : "Link copied"); } catch (_) { toast(u); } t.remove(); };
+    try { navigator.clipboard.writeText(u).then(() => toast(nm ? "Link for " + nm + " copied" : "Link copied"), fallback); } catch (_) { fallback(); } return; }
   const th = e.target.closest("th[data-k]");
   if (th) { const c = th.dataset.k; sortDir = sortKey === c ? -sortDir : (c === "asOf" ? -1 : 1); sortKey = c; render(); }
 });
@@ -123,5 +158,5 @@ document.addEventListener("click", e => {
 try { const v = localStorage.getItem("cmaHubView"); if (v) $("#view").value = v; $("#view").addEventListener("change", () => { try { localStorage.setItem("cmaHubView", $("#view").value); } catch (_) {} }); } catch (_) {}
 function themeBtn(){const d=document.documentElement.dataset.theme==="dark";$("#theme").innerHTML=d?"&#9728;&#65039; Light mode":"&#127769; Dark mode";}
 $("#theme").addEventListener("click",()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("cmaHubTheme",n)}catch(_){}themeBtn();});
-themeBtn(); stats(); render();
+themeBtn(); load();
 </script></body></html>

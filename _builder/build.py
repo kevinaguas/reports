@@ -1,7 +1,10 @@
 """Build a CMA report page from its data.json.
 
 Usage (from the repo root):  python3 _builder/build.py <slug>
-Reads <slug>/data.json, writes <slug>/index.html using _builder/template.html.
+Reads <slug>/data.json, writes <slug>/index.html using _builder/template.html,
+and refreshes reports.json (the list of report slugs the hub page reads).
+The hub lives at /hub-745afd63/ and loads every report's data.json live.
+A report link can name a buyer with ?for=Name (overrides report.preparedFor; ?for= hides it).
 
 data.json keys:
   report:   slug, title, prepared, preparedFor, agent{name,team,brokerage,email},
@@ -24,4 +27,6 @@ data = json.load(open(os.path.join(root, slug, "data.json")))
 tpl = open(os.path.join(root, "_builder", "template.html")).read()
 html = tpl.replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")).replace("__TITLE__", data["report"]["title"])
 open(os.path.join(root, slug, "index.html"), "w").write(html)
-print("built", slug)
+slugs = sorted(d for d in os.listdir(root) if not d.startswith((".", "_")) and os.path.isfile(os.path.join(root, d, "data.json")))
+open(os.path.join(root, "reports.json"), "w").write(json.dumps(slugs, indent=1) + "\n")
+print("built", slug, "| reports.json:", len(slugs), "reports")

@@ -235,7 +235,8 @@ function dist(x) { if (x.key === "subject") return "&ndash;"; const dLat = (x.la
 // header
 $("#agentName").textContent = M.agent.name; $("#agentCo").textContent = M.agent.team + ", " + M.agent.brokerage;
 $("#asof").innerHTML = "&#128197; Market data current as of " + ASOF_TXT;
-$("#prepared").textContent = (M.preparedFor ? "Prepared for " + M.preparedFor + " · " : "") + "Information as of " + ASOF_TXT;
+const FOR = (() => { try { const v = new URLSearchParams(location.search).get("for"); return v === null ? M.preparedFor : v.trim(); } catch (_) { return M.preparedFor; } })();
+$("#prepared").textContent = (FOR ? "Prepared for " + FOR + " · " : "") + "Information as of " + ASOF_TXT;
 $("#hero").style.backgroundImage = "url('" + img(S.images[0], "large") + "')";
 $("#heroTitle").textContent = S.address.replace(" Avenue", " Ave");
 $("#heroSub").textContent = "Chicago, IL " + S.zip + " · " + S.units + "-unit " + S.exterior.toLowerCase() + " building · " + (SELLER ? "Not yet on market · Suggested list price " : "Listed at ") + money(S.listPrice).replace("&ndash;", "");
