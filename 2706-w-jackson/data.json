@@ -45,9 +45,9 @@
   "parking": "2 outdoor spaces off the alley (no garage)",
   "heating": "Gas, forced air, central air",
   "lot": "25 X 125",
-  "taxes": 4591,
-  "taxYear": "2023",
-  "taxNote": "No exemptions listed. The bill shown is for tax year 2023; Cook County reassessed the West Chicago township since, so check the latest bill before underwriting.",
+  "taxes": 8128.82,
+  "taxYear": "2025",
+  "taxNote": "2025 bill from the Cook County Treasurer (PIN 16-13-212-042-0000), no exemptions. The MLS still shows the 2023 bill of $4,591; taxes rose to $7,200 in 2024 and $8,129 in 2025 after reassessment.",
   "showing": "Schedule on ShowingTime. Agent notes say tenants are leaving in both units, but the MLS shows leases to April 2027 and September 2027. Confirm occupancy and lease status.",
   "remarks": "Brick two-flat in East Garfield Park with newer finishes in both units. Unit 1 is a duplex-up with about 1,540 sq ft over two levels: 3 bedrooms and 2 full baths. Its main floor is an open living and dining room with bamboo floors and recessed lighting. The kitchen has cherry cabinets, white quartz counters, a breakfast bar, stainless appliances and pendant lights. The primary bedroom has a private balcony. Unit 2 has 2 bedrooms, 1 bath and a walk-in closet, with the same kitchen finishes and wood-look tile floors. Both units have marble-look tile baths, in-unit utility rooms, forced air and central A/C. The front yard is fenced. Close to the Illinois Medical District, the United Center and I-290. A strong owner-occupant or investment opportunity.",
   "lat": 41.8776707,
@@ -724,6 +724,7 @@
   "Basement: the subject has no basement. Most renovated comps have a finished lower level that adds bedrooms and living space. No dollar adjustment is made for this, so the comps' adjusted values lean high for the subject.",
   "Sold prices are shown before seller credits. Three of the comps closed with credits of $5,000 to $15,000, so net prices were slightly lower.",
   "Condition assessed from listing remarks; no interior inspection of any property.",
+  "Subject taxes: the MLS showed an older tax year, so the latest billed amount was taken from the Cook County Property Tax Portal (cookcountypropertyinfo.com) by PIN.",
   "Data from the MRED MLS via Repliers, pulled December 8, 2026."
  ]
 }
