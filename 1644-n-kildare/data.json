@@ -96,7 +96,8 @@
   "roof": "Asphalt",
   "extraUnitNote": "Garden level: finished with exterior entry. The listing counts 8 bedrooms and 3 baths for the building, so the lower level appears to add 2 bedrooms and a bath. Not listed as a separate unit, legality not verified, no rent reported.",
   "taxNote": "No exemptions listed, so the current bill should be close to what an investor pays.",
-  "showing": "Call listing agent or use Showing Assist."
+  "showing": "Call listing agent or use Showing Assist.",
+  "gardenUnit": true
  },
  "sold": [
   {

@@ -94,7 +94,8 @@
     "pays": "All"
    }
   ],
-  "extraUnitNote": "Garden level: finished in-law with bedroom, full bath and summer kitchen, two separate entrances. Not a legal unit and no rent reported."
+  "extraUnitNote": "Garden level: finished in-law with bedroom, full bath and summer kitchen, two separate entrances. Not a legal unit and no rent reported.",
+  "gardenUnit": true
  },
  "sold": [
   {

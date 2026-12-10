@@ -19,6 +19,8 @@ Each listing: mls, status, role, why, vs, address, zip, units, type, listPrice, 
   soldPrice, soldDate, listDate, dom, beds, baths, year, exterior, basement, parking, heating, lot,
   taxes, taxYear, remarks, lat, lon, images[] (Repliers paths like "mred/IMG-...jpg"),
   unitRows[] {unit, beds, baths, sqft, rent, lease, pays}, optional extraUnitNote, taxNote, showing.
+  Subject only: gardenUnit (true adds "+ garden in-law" to the Units line; extraUnitNote alone does not),
+  unitsLabel (overrides the Units line entirely).
 """
 import json, os, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

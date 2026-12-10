@@ -105,6 +105,8 @@ table.units th{font-size:12px;text-transform:uppercase;color:var(--muted)}
 .dnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .btn{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:10px;font:600 14px Inter;cursor:pointer;color:var(--ink)}
 #map{position:relative;z-index:0;isolation:isolate;height:560px;border-radius:14px;border:1px solid var(--line)}
+#dmap{position:relative;z-index:0;isolation:isolate;height:320px;border-radius:12px;border:1px solid var(--line);margin:8px 0 6px}
+.dlbl{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:4px 10px;font:700 13px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}.dlbl:before{display:none}
 .pin{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px Inter;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin{background:#b23b3b}.pin.s{background:#2c62a8;width:36px;height:36px}.pin.a{background:var(--green)}.pin.u{background:#e0b000;color:#3d2e00}
 #asof{position:fixed;left:0;right:0;bottom:0;z-index:1600;background:var(--orange);color:#fff;text-align:center;font:700 15px Inter,sans-serif;padding:10px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.18)}
@@ -256,7 +258,7 @@ $("#vMed").innerHTML = money(M.market.medianNear);
 $("#vMedNote").textContent = M.market.countNear + " income-property sales within " + M.market.radiusNear + ", past 12 months";
 { const an = SOLD.find(c => c.role === "Anchor comp"), d = S.listPrice / V.mid - 1;
   $("#summary").textContent = "Adjusted for market " + (APP.rate >= 0 ? "appreciation" : "change") + " since each sale (" + pctS(APP.rate) + " per year for " + AREA_TXT + ")" + (HAS_ADJ ? " and for features the subject lacks, such as a garage" : "") + ", the closest comparable sales support a value of " + k(V.low) + " to " + k(V.high) + ", most likely around " + money(V.mid) + ". " + (SELLER ? "A suggested list price of " : "The list price of ") + k(S.listPrice) + " is " + (Math.abs(d) < 0.01 ? "in line with that value" : Math.round(Math.abs(d) * 100) + "% " + (d > 0 ? "above" : "below") + " it") + ". The closest match, " + an.address.replace(" Avenue", "") + ", sold for " + k(an.soldPrice) + " " + Math.round(monthsSince(an)) + " months ago, which is about " + k(adj(an)) + " in today's market" + ((an.adjustments || []).length ? " after adjusting for " + an.adjustments.map(x => "the " + x.label.toLowerCase()).join(" and ") : "") + ". This information is as of " + ASOF_TXT + "."; }
-const subjFacts = [["Units", S.unitsLabel || (S.units + (S.extraUnitNote ? " + garden in-law" : ""))], ["Beds / baths", S.beds + " / " + S.baths], ["Year built", S.year], ["Exterior", S.exterior], ["Lot", S.lot], ["Parking", S.parking], ["Days on market", SELLER ? "Not yet listed" : S.dom], ["Taxes (" + S.taxYear + ")", money(S.taxes) + "*"], ["Existing rent-to-price ratio", rtpTxt(S, true)]];
+const subjFacts = [["Units", S.unitsLabel || (S.units + (S.gardenUnit ? " + garden in-law" : ""))], ["Beds / baths", S.beds + " / " + S.baths], ["Year built", S.year], ["Exterior", S.exterior], ["Lot", S.lot], ["Parking", S.parking], ["Days on market", SELLER ? "Not yet listed" : S.dom], ["Taxes (" + S.taxYear + ")", money(S.taxes) + "*"], ["Existing rent-to-price ratio", rtpTxt(S, true)]];
 $("#subjFacts").innerHTML = subjFacts.map(f => "<div><div class='lbl'>" + f[0] + "</div><div class='v'>" + f[1] + "</div></div>").join("");
 function card(x) {
   const sub = x.status === "Sold" ? "Sold " + fmtDate(x.soldDate) + " · " + ratioTxt(x) + " of list" : x.status + " · " + x.dom + " days";
@@ -309,7 +311,7 @@ drawSbs();
 // detail
 let gi = 0, cur = null;
 function openDetail(key) {
-  if (map) map.closePopup(); cur = byKey(key); gi = 0; renderDetail(); $("#detail").classList.add("on"); $("#detail").scrollTop = 0; document.body.style.overflow = "hidden";
+  if (map) map.closePopup(); cur = byKey(key); gi = 0; renderDetail(); $("#detail").classList.add("on"); drawDetailMap(); $("#detail").scrollTop = 0; document.body.style.overflow = "hidden";
   history.replaceState(null, "", "#p-" + key);
 }
 function closeDetail() { $("#detail").classList.remove("on"); document.body.style.overflow = ""; history.replaceState(null, "", "#" + (curView || "overview")); }
@@ -333,10 +335,28 @@ function renderDetail() {
     "<div class='dbody'><div class='lbl'>" + esc(x.role || "") + "</div><h2 style='font-size:30px;margin:4px 0'>" + esc(x.address) + "</h2><div class='muted'>Chicago, IL " + esc(x.zip) + "</div>" +
     (x.why ? "<div class='card' style='margin-top:16px'><div class='lbl'>Compared with the subject: " + esc(x.vs) + "</div><p style='margin:6px 0 0'>" + esc(x.why) + "</p></div>" : "") +
     (x.taxNote ? "<p class='muted' style='font-size:14px'>* " + esc(x.taxNote) + "</p>" : "") +
-    "<div class='facts'>" + facts.map(f => "<div><div class='lbl'>" + f[0] + "</div><div class='v'>" + f[1] + "</div></div>").join("") + "</div>" + units +
+    "<div class='facts'>" + facts.map(f => "<div><div class='lbl'>" + f[0] + "</div><div class='v'>" + f[1] + "</div></div>").join("") + "</div>" +
+    "<h3 style='font-size:20px;margin-top:8px'>" + (x.key === "subject" ? "Location" : "Location vs. the subject") + "</h3><div id='dmap'></div>" +
+    (x.key === "subject" ? "" : "<p class='muted' style='font-size:13px;margin-top:0'>Straight-line distance from the subject (&#9733;): <b>" + dist(x) + "</b>. Driving or walking distance is longer.</p>") + units +
     (x.showing ? "<p><b>Showings:</b> " + esc(x.showing) + "</p>" : "") +
     "<h3 style='font-size:20px'>Listing remarks</h3><p style='line-height:1.6'>" + esc(x.remarks) + "</p>" +
     "<div class='dnav'><button class='btn' onclick=\"openDetail('" + prev.key + "')\">&larr; " + esc(prev.address.split(" ").slice(0, 3).join(" ")) + "</button><button class='btn' onclick=\"openDetail('" + next.key + "')\">" + esc(next.address.split(" ").slice(0, 3).join(" ")) + " &rarr;</button></div></div>";
+}
+let dmap = null;
+function drawDetailMap() {
+  if (dmap) { dmap.remove(); dmap = null; }
+  const el = document.getElementById("dmap"); if (!el || typeof L === "undefined") return;
+  const x = cur, isS = x.key === "subject";
+  dmap = L.map(el, {scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors", maxZoom:19}).addTo(dmap);
+  const pin = (y, cls, label, z) => L.marker([y.lat, y.lon], {icon:L.divIcon({className:"", html:"<div class='" + cls + "'>" + label + "</div>", iconSize:[36, 36], iconAnchor:[18, 18]}), zIndexOffset:z, title:y.address}).addTo(dmap);
+  pin(S, "pin s", "&#9733;", 1000);
+  if (isS) { dmap.setView([S.lat, S.lon], 16); return; }
+  const cls = x.status === "Sold" ? "pin" : x.status === "Under contract" ? "pin u" : "pin a";
+  pin(x, cls, x.n, 0);
+  L.polyline([[S.lat, S.lon], [x.lat, x.lon]], {color:"#1c2530", weight:3, dashArray:"6 8", opacity:.8}).addTo(dmap)
+    .bindTooltip(dist(x), {permanent:true, direction:"center", className:"dlbl"});
+  dmap.fitBounds([[S.lat, S.lon], [x.lat, x.lon]], {padding:[50, 50], maxZoom:17});
 }
 function gset(i) { const ims = cur.images; gi = (i + ims.length) % ims.length; $("#gimg").src = img(ims[gi], "large"); $("#gcount").textContent = (gi + 1) + " / " + ims.length;
   document.querySelectorAll("#thumbs img").forEach((t, j) => t.classList.toggle("on", j === gi)); const t = document.querySelectorAll("#thumbs img")[gi]; if (t && t.scrollIntoView) t.scrollIntoView({block:"nearest", inline:"center"}); }
