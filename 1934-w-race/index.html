@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Analysis | 1934 W Race Ave</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Comparative Market Analysis: 1934 W Race Ave">
+<meta property="og:description" content="Prepared by Kevin Waters, The Axon Group at eXp Realty">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#1d2733;--muted:#5d6773;--bg:#f5f2ec;--card:#fffdf9;--line:#e2ddd3;--blue:#2c62a8;--orange:#c8641e;--orange2:#e8955a;--green:#2e7d4f;--red:#b23b3b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+a{color:var(--blue)}
+header.top{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px;color:#c9cfd6;gap:12px;flex-wrap:wrap}
+.brand b{color:#fff}
+nav.tabs{position:sticky;top:0;z-index:50;background:var(--ink);border-top:1px solid #2c3846}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{color:#c9cfd6;text-decoration:none;padding:14px 14px;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.tabs a.on{color:#fff;border-bottom-color:var(--orange2)}
+.hero{position:relative;height:340px;background:#2c3846 center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,39,51,0) 30%,rgba(29,39,51,.92))}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding-bottom:24px}
+.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700;color:var(--orange2);text-transform:uppercase}
+.hero h1{font-size:44px;line-height:1.05;margin:6px 0}
+.hero p{margin:0;color:#dfe3e8}
+section.view{display:none;padding:28px 0 60px}
+section.view.on{display:block}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.big{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;line-height:1.05}
+.lbl{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.muted{color:var(--muted)}
+.value-card{background:var(--ink);color:#fff;border:none}
+.value-card .lbl{color:#c9cfd6}
+.value-card .big{color:#fff;font-size:48px}
+.range{position:relative;height:120px;margin:16px 0 8px}
+.range .bar{position:absolute;left:0;right:0;top:54px;height:6px;background:#d8d2c6;border-radius:3px}
+.range .band{position:absolute;top:40px;height:34px;background:rgba(44,98,168,.18);border:2px solid var(--blue);border-radius:8px}
+.range .dot{position:absolute;top:47px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);cursor:pointer}
+.range .dot.anchor{border-color:var(--orange)}
+.range .dot span{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.range .list{position:absolute;top:22px;height:70px;width:4px;margin-left:-2px;background:var(--orange)}
+.range .list span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:#a8521a;white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e9e4da;color:var(--ink)}
+.pill.sold{background:#f9dcdc;color:#9b2c2c}.pill.act{background:#dff1e6;color:#1f5e3a}.pill.uc{background:#fbeeb8;color:#7a5b00}.pill.subj{background:#2c62a8;color:#fff}
+/* side by side */
+.sbs-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;background:#e9e4da;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:8px;font:600 14px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.sbs{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-overflow-scrolling:touch}
+.sbs table{border-collapse:separate;border-spacing:0;min-width:100%}
+.sbs th,.sbs td{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;text-align:left;vertical-align:top;min-width:190px;max-width:220px}
+.sbs th.rowh{position:sticky;left:0;z-index:3;background:#f0ebe2;min-width:130px;max-width:140px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sbs td.col{cursor:pointer}
+.sbs tr:hover td.col{background:#fbf8f3}
+.sbs td.subj{background:#eef4fc}
+.sbs td.pic{padding:0}
+.sbs td.pic img{display:block;width:100%;height:140px;object-fit:cover;background:#ddd}
+.sbs td.pic .noimg{height:140px;background:#e9e4da}
+.sbs .addr{font-weight:700;font-size:15px}
+.sbs .open{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue)}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+/* cards list on overview */
+.comp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.ccard:hover{transform:translateY(-2px)}
+.ccard img{width:100%;height:170px;object-fit:cover;display:block;background:#ddd}
+.ccard .b{padding:14px 16px}
+.ccard .p{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700}
+.tav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#f5f8fc;border-left:3px solid #9db9e0;border-radius:6px;padding:7px 12px}
+.tav-l{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#5577a6}
+.tav-v{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:#2f4f7a;line-height:1.2}
+.tav-c{font-size:12px;font-weight:500;color:#5577a6;text-align:right}
+/* detail */
+#detail{position:fixed;inset:0;z-index:1500;background:rgba(20,26,34,.6);display:none;overflow-y:auto}
+#detail.on{display:block}
+.dpanel{max-width:980px;margin:24px auto;background:var(--bg);border-radius:16px;overflow:hidden}
+.gal{position:relative;background:#111}
+.gal img{display:block;width:100%;height:min(62vh,560px);object-fit:contain;background:#111}
+.gal button{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.85);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.gal .prev{left:12px}.gal .next{right:12px}
+.gal .count{position:absolute;bottom:10px;right:12px;color:#fff;font-size:13px;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:6px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#1a1f26}
+.thumbs img{width:84px;height:60px;object-fit:cover;opacity:.6;cursor:pointer;border-radius:4px;flex:none}
+.thumbs img.on{opacity:1;outline:2px solid var(--orange2)}
+.close{position:sticky;top:0;float:right;margin:10px;z-index:5;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font:600 14px Inter;cursor:pointer}
+.dbody{padding:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}
+.facts div{background:var(--card);padding:12px 14px}
+.facts .v{font-weight:600;margin-top:2px}
+table.units{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px}
+table.units th,table.units td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+table.units th{font-size:12px;text-transform:uppercase;color:var(--muted)}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:10px;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+#map{position:relative;z-index:0;isolation:isolate;height:560px;border-radius:14px;border:1px solid var(--line)}
+#dmap{position:relative;z-index:0;isolation:isolate;height:320px;border-radius:12px;border:1px solid var(--line);margin:8px 0 6px}
+.dlbl{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:4px 10px;font:700 13px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}.dlbl:before{display:none}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px Inter;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin{background:#b23b3b}.pin.s{background:#2c62a8;width:36px;height:36px}.pin.a{background:var(--green)}.pin.u{background:#e0b000;color:#3d2e00}
+#asof{position:fixed;left:0;right:0;bottom:0;z-index:1600;background:var(--orange);color:#fff;text-align:center;font:700 15px Inter,sans-serif;padding:10px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.18)}
+body{padding-bottom:44px}
+#detail{bottom:40px}
+footer{background:var(--ink);color:#c9cfd6;font-size:13px;padding:24px 0}
+@media (max-width:640px){.hero{height:280px}.hero h1{font-size:32px}.big{font-size:32px}.value-card .big{font-size:36px}#map{height:420px}.dpanel{margin:0;border-radius:0}.gal img{height:44vh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><div><b id="agentName"></b> &middot; <span id="agentCo"></span></div><div id="prepared"></div></div></header>
+<nav class="tabs"><div class="wrap">
+<a href="#overview" data-v="overview">Overview</a>
+<a href="#comps" data-v="comps">Side by side</a>
+<a href="#map-view" data-v="map-view">Map</a>
+<a href="#pricing" data-v="pricing">Pricing</a>
+<a href="#about" data-v="about">About this CMA</a>
+</div></nav>
+<div class="hero" id="hero"><div class="cap wrap"><div class="eyebrow">Comparative Market Analysis</div><h1 id="heroTitle"></h1><p id="heroSub"></p></div></div>
+
+<main class="wrap">
+<section class="view" id="v-overview">
+ <div class="grid g3" style="margin-bottom:16px">
+  <div class="card value-card"><div class="lbl">Supported value</div><div class="big" id="vRange"></div><div style="margin-top:8px;color:#c9cfd6">Most likely <b style="color:#fff" id="vMid"></b></div><div id="vAdjNote" style="margin-top:6px;color:#c9cfd6;font-size:13px"></div></div>
+  <div class="card"><div class="lbl" id="vListLbl">List price</div><div class="big" id="vList"></div><div class="muted" id="vListNote" style="margin-top:8px"></div></div>
+  <div class="card"><div class="lbl">Neighborhood median</div><div class="big" id="vMed"></div><div class="muted" id="vMedNote" style="margin-top:8px"></div></div>
+ </div>
+ <div class="card" style="margin-bottom:16px"><h3 style="font-size:18px;margin-bottom:6px" id="mathTitle"></h3><div style="overflow-x:auto"><table class="units" id="mathTable" style="margin-bottom:6px"></table></div><p class="muted" style="font-size:13px;margin:0" id="mathNote"></p></div>
+ <div class="card" style="margin-bottom:16px"><p id="summary" style="margin:0;font-size:17px;line-height:1.55"></p></div>
+ <div class="card" style="margin-bottom:28px;cursor:pointer" onclick="openDetail('subject')">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:24px">The property</h2><span class="open" style="font-weight:700;color:var(--blue)">See full details &rarr;</span></div>
+  <div class="facts" id="subjFacts"></div>
+ </div>
+ <h2 style="font-size:26px;margin-bottom:6px">Sold comparables</h2><p class="muted" style="margin-top:0">Tap any property for photos and full details.</p>
+ <div class="comp-cards" id="soldCards"></div>
+ <h2 style="font-size:26px;margin:32px 0 6px">Competing listings</h2><p class="muted" style="margin-top:0">On the market now.</p>
+ <div class="comp-cards" id="actCards"></div>
+</section>
+
+<section class="view" id="v-comps">
+ <div class="sbs-tools"><h2 style="font-size:26px">Side by side</h2>
+  <div class="seg" id="seg"><button data-f="sold" class="on">Sold</button><button data-f="active">Active</button><button data-f="all">All</button></div></div>
+ <p class="muted" style="margin-top:0">Scroll sideways to compare. Tap a column to open that property.</p>
+ <div class="sbs"><table id="sbsTable"></table></div>
+</section>
+
+<section class="view" id="v-map-view">
+ <h2 style="font-size:26px;margin-bottom:12px">Map</h2>
+ <div id="map"></div>
+ <div class="legend" style="margin-top:10px"><span><b style="color:#2c62a8">&#9679;</b> Subject</span><span><b style="color:#b23b3b">&#9679;</b> Sold comparable</span><span><b style="color:#e0b000">&#9679;</b> Under contract</span><span><b style="color:var(--green)">&#9679;</b> Active listing</span></div>
+</section>
+
+<section class="view" id="v-pricing">
+ <h2 style="font-size:26px;margin-bottom:12px">Where the price should land</h2>
+ <div class="card"><div class="range" id="range"></div>
+ <div class="legend"><span><b>&#9679;</b> Sold comp at today's adjusted price (tap for details)</span><span style="color:var(--blue)"><b>&#9644;</b> Supported range</span><span style="color:#a8521a"><b>|</b> List price</span></div></div>
+ <div class="grid g3" style="margin-top:16px" id="pricingStats"></div>
+ <div class="card" style="margin-top:16px"><h3 style="font-size:20px;margin-bottom:8px">How the comps compare</h3><table class="units" id="adjTable"></table></div>
+</section>
+
+<section class="view" id="v-about">
+ <div class="card" style="line-height:1.6">
+ <h2 style="font-size:26px;margin-bottom:8px">What is a CMA?</h2>
+ <p>A comparative market analysis estimates what a property is worth by comparing it with similar properties that recently sold nearby. For 2 to 4 unit buildings, the best comparables match on unit count, construction, garden-level setup, parking and condition.</p>
+ <h3 style="font-size:20px;margin:18px 0 6px">How this one was prepared</h3>
+ <ul id="method"></ul>
+ <p class="muted" style="font-size:14px">This analysis is a broker opinion based on market data, not an appraisal. Information is deemed reliable but not guaranteed. Listing photos and remarks are courtesy of the listing brokers via the MRED MLS.</p>
+ <h3 style="font-size:20px;margin:18px 0 6px">Questions?</h3>
+ <p id="contact"></p>
+ </div>
+</section>
+</main>
+
+<div id="detail" onclick="if(event.target===this)closeDetail()"><div class="dpanel"><button class="close" onclick="closeDetail()">Close &times;</button><div id="dcontent"></div></div></div>
+
+<div id="asof"></div>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const R = {"report": {"slug": "1934-w-race", "title": "1934 W Race Ave", "prepared": "December 19, 2026", "preparedFor": "", "agent": {"name": "Kevin Waters", "team": "The Axon Group", "brokerage": "eXp Realty", "email": "kevin@househackusa.com"}, "market": {"medianNear": 1069500, "countNear": 18, "radiusNear": "about 0.6 mile", "medianDom": 10, "medianWide": 1089000, "countWide": 39}, "appreciation": {"rate": 0.0, "asOf": "2026-12-19", "label": "West Town (rate pending MRED InfoSparks update)", "source": "No time adjustment applied yet. The MRED InfoSparks 12-month median price change for 2 to 4 unit buildings in MLS area West Town will be added"}}, "subject": {"mls": "12816237", "status": "Active", "role": "Subject", "address": "1934 W Race Avenue", "zip": "60622", "units": 3, "type": "3 Flat", "listPrice": 1400000, "originalPrice": 1400000, "listDate": "2026-11-29", "dom": 7, "beds": 8, "baths": 4, "year": "1930", "exterior": "Vinyl siding", "basement": "None (garden unit occupies the lower level)", "parking": "2-car detached garage", "heating": "Gas, forced air, central air", "lot": "25X95", "taxes": 11996, "taxYear": "2023", "taxNote": "2023 bill, likely before the renovation. Expect a reassessment after a sale at this price.", "showing": "ShowingTime. Shoes off, booties on, turn off lights.", "remarks": "Luxury legal 3-unit in West Town, with an owner's suite on top.    1934 W Race has been renovated top to bottom with luxury finishes, and everything is new in every unit. The zoning is confirmed as a legal 3-unit. The garden unit is a 2-bed/1-bath, and the 1st and 2nd floors are each 3-bed/1-bath. The finished attic connects to the 2nd floor and has a wet bar and full bath. That gives the owner a large upper-level primary suite, or private space for guests, extended family, or a home office.    Every unit has its own in-unit washer and dryer, and there's a 2-car garage. Live in the top two levels and let two updated rentals help minimize your mortgage. Or add it to your portfolio with nothing left to fix. You're about a 5-minute drive from the United Center and the 1901 Project, and close to the Green Line Damen stop and West Town favorites like Metric Coffee, Lao Peng You, and Boeufhaus.    Turnkey multi-units at this level are rare in one of Chicago's most in-demand neighborhoods. Schedule your private showing today.", "lat": 41.8917562, "lon": -87.6758781, "images": ["mred/IMG-MRD12816237_2c2c7c923342644c0f5a47ea229974a10f76e7fa0e0591faae51d9b59dd07082.jpg", "mred/IMG-MRD12816237_8684d26f2da91b946046496cf24da0a11e69b80c0ce0df9264494b2f7c1c08d0.jpg", "mred/IMG-MRD12816237_3c890579f10725fd9e2beefde1a547cda4092a43ef48358c479f3e581cb38d99.jpg", "mred/IMG-MRD12816237_d3ef503ee292a5658a264f6be69cb6ce0c0d07bdd97b10e4717e9e9894b9df40.jpg", "mred/IMG-MRD12816237_32b7a16eacc20fc42ce3a4e2d48be125184000be7d6c34c622d6403474b3d31b.jpg", "mred/IMG-MRD12816237_b3866ea53b5aa73141027d847a24290d7ce65eee4919a323b3afb7955341aa81.jpg", "mred/IMG-MRD12816237_5ad433a4ce8fe3a706c7c12a0d90c9eddd61b8eb9b2a72d59cc5f6abf4198acc.jpg", "mred/IMG-MRD12816237_3887331c77b2d1c001808fdb84ff0fcaa5090954f244bb174ce7f75d321a37fe.jpg", "mred/IMG-MRD12816237_15e79e9f2ded15e522c8263b7dcdf599fdd2c6de771f875b51c5d5a3f87477c9.jpg", "mred/IMG-MRD12816237_4133f269fae94c411355b73b40ef46a3db491977ad0a857905fb6748d607b1b9.jpg", "mred/IMG-MRD12816237_ef627340db649d2b0c2f8a897e6da4a2350e1c0eb50931c696794254fc088039.jpg", "mred/IMG-MRD12816237_a9fa0b443143ed8cfee647933eb4ca3863617761bbcb4c526a4e362c3ee9c837.jpg", "mred/IMG-MRD12816237_29129667b9ac07e7c9670e27a1c9e81964daaa00a8329a2398998a0ced5c9172.jpg", "mred/IMG-MRD12816237_fb769558732be55693ecec5b1f71d36f4b369c6f6ea49e0e92dae9e59d3711b1.jpg", "mred/IMG-MRD12816237_a048bf84388e50958f40dfc62576efb252b0cae1be2b6409d5f321b049dd68f3.jpg", "mred/IMG-MRD12816237_bcc67ac5be581991a2410d6da418490088754f3018e833f0d5b5e71b6469f3a5.jpg", "mred/IMG-MRD12816237_12c0aba67094623fa07f45776a4fbabd21b5b4c3be8930fe69282f7e53a5d4cd.jpg", "mred/IMG-MRD12816237_6510b82a7b5a13c8cd34649dabc8f70ee8acdd91ec8dc692a5e80dbcc9a4b79b.jpg", "mred/IMG-MRD12816237_3a40c92af943f5211ac28d5d77cb90138bc6f17a3b829b03bd486692f45ef3e3.jpg", "mred/IMG-MRD12816237_8568f7e8727cb11322dbd7d17798929bcc690b8783547b2ff4d7b5d037ec4a8f.jpg"], "unitRows": [{"unit": "Unit 1 (garden)", "beds": 2, "baths": 1, "sqft": null, "rent": null, "lease": "Delivered vacant, no rent reported", "pays": "Electric, Gas"}, {"unit": "Unit 2 (floor 1)", "beds": 3, "baths": 1, "sqft": null, "rent": null, "lease": "Delivered vacant, no rent reported", "pays": "Electric, Gas"}, {"unit": "Unit 3 (floor 2 + attic)", "beds": 3, "baths": 2, "sqft": null, "rent": null, "lease": "Owner duplex-up, no rent reported", "pays": "Electric, Gas"}], "extraUnitNote": "Finished attic connects to the 2nd floor unit with a wet bar and full bath, creating an owner duplex-up. All three units have in-unit washer and dryer. Zoning confirmed as a legal 3-unit per listing.", "unitsLabel": "3 (legal), owner duplex-up on top"}, "sold": [{"mls": "12622696", "status": "Sold", "role": "Anchor comp", "why": "Rehabbed in 2019 with the same 8 bedrooms, central air, in-unit laundry and a 2-car garage. Brick on a wider 30 ft lot with 6 baths and a finished basement, in the Ukrainian Village core. No renovated 3-flat sold within 0.5 mi in the last 6 months, so this one comes from the 1 mi / 12 month search.", "vs": "Better", "address": "2215 W Thomas Street", "zip": "60622", "units": 3, "type": "3 Flat", "listPrice": 1535000, "originalPrice": 1535000, "soldPrice": 1535000, "soldDate": "2026-04-27", "listDate": "2026-04-18", "dom": 10, "beds": 8, "baths": 6, "year": "1914", "exterior": "Brick", "basement": "Finished, Exterior Entry, Full", "parking": "2-car garage", "heating": "Natural Gas, Steam", "lot": "30 X 125", "taxes": 16930, "taxYear": "2023", "remarks": "Recently rebabbed Ukrainian Village 3 flat perfect for investors or owner occupants alike! This beautifully designed property blends modern finishes with historic character for a truly timeless feel. It was meticulously rehabbed in 2019, adding every modern amenity. You must see the property to appreciate it. All units have lots of light from large windows, hw floors, hand-picked light fixtures, tile, and cabinets, built-in closets, central heat/AC, and in-unit laundry. The 1st and 2nd floor units have soaring ceilings, including a refurbished coffered ceiling in the dining rooms, spacious kitchens with shaker cabinetry, quartz countertops, a tile backsplash, stainless steel appliances, and generous cabinet and counter space. Two full bathrooms offer a clean, elevated look with decorative tile, marble, a soaking tub, and a separate shower stall. Each unit has a back porch with room for a table and chairs. The garden unit is one of the nicest I have seen (see video), with a private entrance, lots of light, a beautiful kitchen with a large island that opens up to the living room, a perfect nook for an office, and a pocket door that allows you to close off one of the bedroom suites! There is a fenced yard and a 2-car garage. Ideal location provides the peace of a quiet street while being close to 3 of the hottest strips in Chicago. Only a few-minute walk to Division St restaurants and shops, and 15 min walk to Chicago Ave or Milwaukee Ave. Straight shot to 90/94 & 290 via Western Ave.", "lat": 41.9010622, "lon": -87.682716, "images": ["mred/IMG-MRD12622696_0.jpg", "mred/IMG-MRD12622696_1.jpg", "mred/IMG-MRD12622696_2.jpg", "mred/IMG-MRD12622696_3.jpg", "mred/IMG-MRD12622696_4.jpg", "mred/IMG-MRD12622696_5.jpg", "mred/IMG-MRD12622696_6.jpg", "mred/IMG-MRD12622696_7.jpg", "mred/IMG-MRD12622696_8.jpg", "mred/IMG-MRD12622696_9.jpg", "mred/IMG-MRD12622696_10.jpg", "mred/IMG-MRD12622696_11.jpg", "mred/IMG-MRD12622696_12.jpg", "mred/IMG-MRD12622696_13.jpg", "mred/IMG-MRD12622696_14.jpg", "mred/IMG-MRD12622696_15.jpg", "mred/IMG-MRD12622696_16.jpg", "mred/IMG-MRD12622696_17.jpg", "mred/IMG-MRD12622696_18.jpg", "mred/IMG-MRD12622696_19.jpg"], "unitRows": [{"unit": "Unit 1 (floor 1)", "beds": 3, "baths": 2, "sqft": null, "rent": 3298, "lease": "Lease to 06/26", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 2 (floor 2)", "beds": 3, "baths": 2, "sqft": null, "rent": 3285, "lease": "Lease to 08/27", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 3 (lower level)", "beds": 2, "baths": 2, "sqft": null, "rent": 2550, "lease": "Lease to 08/26", "pays": "Electric,Gas,Heat"}]}, {"mls": "12581633", "status": "Sold", "role": "Supporting", "why": "Gut-rehabbed brick 3-flat with quartz and stainless finishes, finished basement and 2-car garage on a 30 ft lot. Fewer bedrooms (6) but more baths. No renovated 3-flat sold within 0.5 mi in the last 6 months, so this one comes from the 1 mi / 12 month search.", "vs": "Slightly better", "address": "2229 W Augusta Boulevard", "zip": "60622", "units": 3, "type": "3 Flat", "listPrice": 1400000, "originalPrice": 1400000, "soldPrice": 1360000, "soldDate": "2026-03-20", "listDate": "2026-03-03", "dom": 18, "beds": 6, "baths": 6, "year": "1912", "exterior": "Brick", "basement": "Finished, Full", "parking": "2-car garage", "heating": "Natural Gas, Forced Air", "lot": "30 X 124.75", "taxes": 18135.45, "taxYear": "2024", "remarks": "Welcome to 2229 W Augusta Blvd, the perfect turn-key investment!  This stunning, brownstone, three-flat building is located on an extra wide lot in the heart of Ukrainian Village.  Meticulously gut-rehabbed, the all-brick exterior exudes timeless elegance, setting the stage for a residence that seamlessly blends modern amenities with classic charm. Each of the thoughtfully designed units boasts a contemporary and stylish interior. The eat-in kitchens feature 42-inch cabinets that provide ample storage, complemented by sleek quartz countertops, and stainless-steel appliances. Hardwood floors flow seamlessly throughout, enhancing the sense of warmth and luxury. Indulge in the spa-like atmosphere of the marble bathrooms, a sanctuary for relaxation and rejuvenation. Walk-in closets offer plenty of space for your wardrobe, ensuring organization and ease of living. Convenience meets practicality with an in-unit washer and dryer, adding to the overall comfort of your urban retreat. All three units are composed of two bedrooms and two bathrooms with plenty of living space. Tenants will enjoy garage parking, and a private backyard, perfect for outdoor gatherings in the Summer or building snowmen in the Winter! Indoor, outdoor living can be enjoyed with enclosed back porches providing even more living space, filled with lots of natural light.", "lat": 41.89923590000001, "lon": -87.68321689999999, "images": ["mred/IMG-MRD12581633_0.jpg", "mred/IMG-MRD12581633_1.jpg", "mred/IMG-MRD12581633_2.jpg", "mred/IMG-MRD12581633_3.jpg", "mred/IMG-MRD12581633_4.jpg", "mred/IMG-MRD12581633_5.jpg", "mred/IMG-MRD12581633_6.jpg", "mred/IMG-MRD12581633_7.jpg", "mred/IMG-MRD12581633_8.jpg", "mred/IMG-MRD12581633_9.jpg", "mred/IMG-MRD12581633_10.jpg", "mred/IMG-MRD12581633_11.jpg", "mred/IMG-MRD12581633_12.jpg", "mred/IMG-MRD12581633_13.jpg", "mred/IMG-MRD12581633_14.jpg", "mred/IMG-MRD12581633_15.jpg", "mred/IMG-MRD12581633_16.jpg", "mred/IMG-MRD12581633_17.jpg", "mred/IMG-MRD12581633_18.jpg", "mred/IMG-MRD12581633_19.jpg"], "unitRows": [{"unit": "Unit 1 (garden)", "beds": 2, "baths": 2, "sqft": null, "rent": 2500, "lease": "Lease to 4/27", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 2 (floor 1)", "beds": 2, "baths": 2, "sqft": null, "rent": 3500, "lease": "Lease to 11/26", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 3 (floor 2)", "beds": 2, "baths": 2, "sqft": null, "rent": 3625, "lease": "Lease to 06/27", "pays": "Electric,Gas,Heat"}]}, {"mls": "12576570", "status": "Sold", "role": "Supporting", "why": "Significantly renovated brick 3-unit with in-unit laundry and 3-car parking. 6 beds and 5 baths, delivered vacant. No renovated 3-flat sold within 0.5 mi in the last 6 months, so this one comes from the 1 mi / 12 month search.", "vs": "Slightly better", "address": "2126 W Thomas Street", "zip": "60622", "units": 3, "type": "3 Flat", "listPrice": 1450000, "originalPrice": 1450000, "soldPrice": 1475000, "soldDate": "2026-03-02", "listDate": "2026-02-25", "dom": 6, "beds": 6, "baths": 5, "year": "1910", "exterior": "Brick", "basement": "Unfinished, None, Full", "parking": "3 outdoor spaces", "heating": "Natural Gas, Forced Air, Steam, Radiator(s)", "lot": "24 X 120", "taxes": 18900, "taxYear": "2024", "remarks": "Heart of Ukrainian Village Historic District set on Whimsical Magical Storybook Street steps to Division street. All brick Significant Renovation Brick 3 Unit with 3 Car parking. Intelligent floorplans, Strong diverse Unit mix offering (2) 2 bedroom 2 bath & (1) Sweeping 2 bedroom 1 bath penthouse.  Custom Curated Finishes, Wide Plank Flooring,  Professional, Sleek Transitional Flat Panel cabinetry, Stainless Steel Appliances,  quartz countertops, full backsplash, Subway tile, with midcentury modern floor tile, bead board wainscotting, charcoal matte plumbing fixtures, shiplap accent wall with mudroom entry, built in dry bar with beverage centers,  designer lighting and paint, professional closet organizers, individual gas forced air, central air, H20 tanks,  washer dryer in unit, enclosed 3 season porch, fenced grassy yard, 1 to 1 parking, full basement with optional storage built out or potential expansion Perfect for armchair investment, 1031, generational living, owner occupant. Proforma $118K Annual tracts at 6.3 Cap   I/E, floorplans, specifications and scope of work available. Shows like a model, Entire Building Available to view - Rock star location - Will not last.", "lat": 41.9015152, "lon": -87.68080789999999, "images": ["mred/IMG-MRD12576570_0.jpg", "mred/IMG-MRD12576570_1.jpg", "mred/IMG-MRD12576570_2.jpg", "mred/IMG-MRD12576570_3.jpg", "mred/IMG-MRD12576570_4.jpg", "mred/IMG-MRD12576570_5.jpg", "mred/IMG-MRD12576570_6.jpg", "mred/IMG-MRD12576570_7.jpg", "mred/IMG-MRD12576570_8.jpg", "mred/IMG-MRD12576570_9.jpg", "mred/IMG-MRD12576570_10.jpg", "mred/IMG-MRD12576570_11.jpg", "mred/IMG-MRD12576570_12.jpg", "mred/IMG-MRD12576570_13.jpg", "mred/IMG-MRD12576570_14.jpg", "mred/IMG-MRD12576570_15.jpg", "mred/IMG-MRD12576570_16.jpg", "mred/IMG-MRD12576570_17.jpg", "mred/IMG-MRD12576570_18.jpg", "mred/IMG-MRD12576570_19.jpg"], "unitRows": [{"unit": "Unit 1 (floor 1)", "beds": 2, "baths": 2, "sqft": null, "rent": null, "lease": "Vacant, listed at $3,150", "pays": "Electric,Gas,Heat,Parking"}, {"unit": "Unit 2 (floor 2)", "beds": 2, "baths": 2, "sqft": null, "rent": null, "lease": "Vacant, listed at $3,250", "pays": "Electric,Gas,Heat,Parking,Other"}, {"unit": "Unit 3 (floor 3)", "beds": 2, "baths": 1, "sqft": null, "rent": null, "lease": "Vacant, listed at $3,100", "pays": "Electric,Gas,Heat,Parking,Other"}]}, {"mls": "12567158", "status": "Sold", "role": "Upper bound", "why": "2022 rehab with a 4-bed owner duplex, a 3-bed flat and a coach house over a 2-car garage on Damen. Shows what a premium owner setup tops out at.", "vs": "Superior", "address": "1053 N Damen Avenue", "zip": "60622", "units": 3, "type": "3 Flat", "listPrice": 1850000, "originalPrice": 1900000, "soldPrice": 1725000, "soldDate": "2026-07-07", "listDate": "2026-02-13", "dom": 145, "beds": 8, "baths": 6, "year": "1892", "exterior": "Brick", "basement": "None", "parking": "2-car garage", "heating": "Natural Gas, Forced Air", "lot": "25 x 125", "taxes": 28009.42, "taxYear": "2024", "remarks": "Completely rehabbed in 2022. Brick 2-flat plus a fantastic updated coach house above a 2-car garage. The owner's duplex-down features 4 bedrooms and 3.5 bathrooms. High end finishes and vintage touches throughout. The large kitchen with an island opens up to a living/dining area with a fireplace. Gorgeous powder room off the main living area with a vessel sink and venetian plaster wall. En-suite bedroom on the first floor as well. Lower level has 3 additional bedrooms and 2 bathrooms. Large walk-in closet and luxury bathroom in the primary suite. The second floor apartment has 3 bedrooms and 1 bathroom. Large common spaces with great light and ceiling height. New kitchen & bathroom with designer finishes. In-unit laundry. Above the oversized 2+ car brick-garage sits an amazing coach house. 1 bedroom 1 bathroom, plus a large living room and a great lofted space perfect for another sleeping area or an office. Every unit has a large porch which opens up to a fully landscaped courtyard with stone pavers. Truly a unicorn property with excellent in-law options & income potential. The front 2 units are leased through April and May 2026.  $10,975 of gross rent when all units are fully occupied. The coach house is vacant and ready for immediate occupancy.", "lat": 41.901128, "lon": -87.67694709999999, "images": ["mred/IMG-MRD12567158_0.jpg", "mred/IMG-MRD12567158_1.jpg", "mred/IMG-MRD12567158_2.jpg", "mred/IMG-MRD12567158_3.jpg", "mred/IMG-MRD12567158_4.jpg", "mred/IMG-MRD12567158_5.jpg", "mred/IMG-MRD12567158_6.jpg", "mred/IMG-MRD12567158_7.jpg", "mred/IMG-MRD12567158_8.jpg", "mred/IMG-MRD12567158_9.jpg", "mred/IMG-MRD12567158_10.jpg", "mred/IMG-MRD12567158_11.jpg", "mred/IMG-MRD12567158_12.jpg", "mred/IMG-MRD12567158_13.jpg", "mred/IMG-MRD12567158_14.jpg", "mred/IMG-MRD12567158_15.jpg", "mred/IMG-MRD12567158_16.jpg", "mred/IMG-MRD12567158_17.jpg", "mred/IMG-MRD12567158_18.jpg", "mred/IMG-MRD12567158_19.jpg"], "unitRows": [{"unit": "Unit 1 (floor 1)", "beds": 4, "baths": 4, "sqft": null, "rent": 4825, "lease": "Lease to 3/27", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 2 (floor 3)", "beds": 3, "baths": 1, "sqft": null, "rent": 3650, "lease": "Lease to 5/27", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 3 (floor 2)", "beds": 1, "baths": 1, "sqft": null, "rent": null, "lease": "Vacant, listed at $2,500", "pays": "None"}]}, {"mls": "12534356", "status": "Sold", "role": "Ceiling", "why": "Brand-new all-brick construction in Wicker Park with Thermador appliances and a 3-car garage. Not a comp, just the top of the market.", "vs": "Superior", "address": "1029 N Winchester Avenue", "zip": "60612", "units": 3, "type": "3 Flat", "listPrice": 2899900, "originalPrice": 2899900, "soldPrice": 2800000, "soldDate": "2026-02-18", "listDate": "2025-12-17", "dom": 64, "beds": 7, "baths": 7, "year": "2025", "exterior": "Brick", "basement": "None", "parking": "3-car garage", "heating": "Natural Gas, Forced Air", "lot": "25X125", "taxes": null, "taxYear": "2024", "remarks": "Introducing a rare opportunity to own an exceptional, brand-new three-unit all-brick building in the heart of Wicker Park offering a total of 7 bedrooms + office, unmatched outdoor spaces, premium finishes, and an A+ location. Thoughtfully designed with cohesive high-end aesthetics throughout, each residence features custom Scandinavian-inspired cabinetry, quartz countertops, designer lighting, and top-tier Thermador appliances, creating a seamless blend of luxury and modern functionality.  The duplex-down (Unit 1) offers 3 bedrooms and 2.5 baths with all bedrooms on one level, an expansive main floor with floor-to-ceiling west-facing windows, a large family room that opens directly to a private terrace, and an additional private garage rooftop deck or you can give it to the middle unit because it already has massive outdoor space right off the living room.  The simplex (Unit 2) features 2 bedrooms and 2 baths, an open-concept living space, abundant natural light, and impressive private outdoor space ideal for entertaining or relaxing.  The duplex-up penthouse (Unit 3) includes 2 bedrooms, 2 baths, plus a dedicated office, soaring ceiling heights, and a private rooftop deck with breathtaking city views, an incredible extension of your living space.  Perfectly positioned just steps from everything Wicker Park and Division Street have to offer: boutique shopping, award-winning dining, vibrant nightlife, and the Ashland Blue Line (0.6 miles). Situated in the coveted Pritzker School District with low assessments, this building is an exceptional opportunity for owners, investors, or those seeking a live-plus-rent lifestyle.  Delivery expected end of Dec 2025. Urban luxury living at its finest.", "lat": 41.9004601, "lon": -87.67572249999999, "images": ["mred/IMG-MRD12534356_0.jpg", "mred/IMG-MRD12534356_1.jpg", "mred/IMG-MRD12534356_2.jpg", "mred/IMG-MRD12534356_3.jpg", "mred/IMG-MRD12534356_4.jpg", "mred/IMG-MRD12534356_5.jpg", "mred/IMG-MRD12534356_6.jpg", "mred/IMG-MRD12534356_7.jpg", "mred/IMG-MRD12534356_8.jpg", "mred/IMG-MRD12534356_9.jpg", "mred/IMG-MRD12534356_10.jpg", "mred/IMG-MRD12534356_11.jpg", "mred/IMG-MRD12534356_12.jpg", "mred/IMG-MRD12534356_13.jpg", "mred/IMG-MRD12534356_14.jpg", "mred/IMG-MRD12534356_15.jpg", "mred/IMG-MRD12534356_16.jpg", "mred/IMG-MRD12534356_17.jpg", "mred/IMG-MRD12534356_18.jpg", "mred/IMG-MRD12534356_19.jpg"], "unitRows": [{"unit": "Unit 1 (floor 1)", "beds": 3, "baths": 2, "sqft": null, "rent": null, "lease": "Not disclosed", "pays": "All"}, {"unit": "Unit 2 (floor 2)", "beds": 2, "baths": 2, "sqft": null, "rent": null, "lease": "Not disclosed", "pays": "All"}, {"unit": "Unit 3 (floor 3)", "beds": 3, "baths": 2, "sqft": null, "rent": null, "lease": "Not disclosed", "pays": "All"}]}, {"mls": "12695664", "status": "Sold", "role": "Floor", "why": "Same street, 0.2 mi away. Well-maintained but not renovated 3-flat on a double lot with long-term tenants well below market. Sets the floor for an unrenovated building here.", "vs": "Inferior", "address": "2123-25 W Race Avenue", "zip": "60612", "units": 3, "type": "3 Flat", "listPrice": 1100000, "originalPrice": 999995, "soldPrice": 1100000, "soldDate": "2026-07-20", "listDate": "2026-07-07", "dom": 14, "beds": 6, "baths": 4, "year": null, "exterior": "Vinyl Siding, Brick, Frame", "basement": "Finished, Full", "parking": "2-car garage", "heating": "Natural Gas, Forced Air, Space Heater", "lot": "50X91", "taxes": 18594.31, "taxYear": "2024", "remarks": "A unique opportunity for investors and owner occupants seeking both stability and future growth. This well-maintained three flat sits proudly on a double lot with two PINs in the heart of West Town's East Ukrainian Village, a neighborhood known for its treelined streets, historic homes, and strong community character. The property provides immediate income from long-term tenants whose rents are significantly below current market levels, offering meaningful value and potential. The top floor residence features three bedrooms, two bathrooms, hardwood flooring throughout most of the unit, two carpeted bedrooms, in-unit washer and dryer, HVAC approximately five years old, and a private deck. The first floor unit includes two bedrooms, one bathroom, and hardwood floors throughout. The garden unit offers one bedroom, a walk-in closet, tile flooring, and a furnace approximately five years old, with the lease expiring August 31, 2026. Both the first floor and second floor units are rented month-to-month, providing flexibility for future plans.    A shared laundry area with one washer and one dryer serves two units, and the property includes a two car garage plus ample additional parking. With its strong rental history, below market rents, and prime East Ukrainian Village location, this multiunit presents a compelling opportunity to modernize interiors, reposition rents, or explore redevelopment options made possible by the oversized lot. It blends residential charm with everyday convenience in one of Chicago's most desirable near west neighborhoods.", "lat": 41.891413, "lon": -87.680364, "images": ["mred/IMG-MRD12695664_0.jpg", "mred/IMG-MRD12695664_1.jpg", "mred/IMG-MRD12695664_2.jpg", "mred/IMG-MRD12695664_3.jpg", "mred/IMG-MRD12695664_4.jpg", "mred/IMG-MRD12695664_5.jpg", "mred/IMG-MRD12695664_6.jpg", "mred/IMG-MRD12695664_7.jpg", "mred/IMG-MRD12695664_8.jpg", "mred/IMG-MRD12695664_9.jpg", "mred/IMG-MRD12695664_10.jpg", "mred/IMG-MRD12695664_11.jpg", "mred/IMG-MRD12695664_12.jpg", "mred/IMG-MRD12695664_13.jpg", "mred/IMG-MRD12695664_14.jpg", "mred/IMG-MRD12695664_15.jpg", "mred/IMG-MRD12695664_16.jpg", "mred/IMG-MRD12695664_17.jpg", "mred/IMG-MRD12695664_18.jpg", "mred/IMG-MRD12695664_19.jpg"], "unitRows": [{"unit": "Unit 1 (garden)", "beds": 1, "baths": 1, "sqft": null, "rent": 1200, "lease": "Lease to 08/31", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 2 (floor 1)", "beds": 2, "baths": 1, "sqft": null, "rent": 1400, "lease": "Month to month", "pays": "Electric,Gas,Heat"}, {"unit": "Unit 3 (floor 2)", "beds": 3, "baths": 2, "sqft": null, "rent": 2500, "lease": "Month to month", "pays": "Electric,Gas,Heat"}]}], "actives": [{"mls": "12827411", "status": "Active", "role": "Competition", "why": "Fully rehabbed about two years ago, fully occupied 3-flat, 0.2 mi away. Same 8 bedrooms at about $250K less. The buyer's main alternative.", "vs": "Similar", "address": "1812 W Erie Street", "zip": "60622", "units": 3, "type": "3 Flat", "listPrice": 1149900, "originalPrice": null, "soldPrice": null, "soldDate": null, "listDate": "2026-12-17", "dom": null, "beds": 8, "baths": 3, "year": null, "exterior": "Vinyl Siding", "basement": "None", "parking": "Concrete parking pad", "heating": "Gas, Forced Air", "lot": "24X123", "taxes": 17077.94, "taxYear": "2025", "remarks": "PRICED TO SELL! LOOK AT THE NUMBERS! FULLY rehabbed approximately two years ago and FULLY occupied, this turn-key 3-unit building sits on one of West Town's BEST blocks, surrounded by new construction and continued development. Each unit was thoughtfully updated with new flooring, appliances, cabinetry, countertops, HVAC systems (3), AC units (3), in-unit washers and dryers (3), dishwashers (2), windows, siding, closet organizers, and high-speed internet wiring, offering a modern, low-maintenance investment opportunity. Unit 1 is a spacious 3 bed + office, 1 bath leased for $3,040/month; Unit 2 is a large 3 bed, 1 bath leased for $2,800/month; and Unit 3 is a bright 2 bed, 1 bath leased for $2,750/month. Each tenant pays their own utilities and internet, helping keep ownership expenses streamlined. Each unit also enjoys HUGE private rear outdoor balcony. The backyard was recently redone and now features a new concrete parking pad along with a grassy yard, creating a clean, functional outdoor space for both residents and future owners. A prime investment opportunity in a rapidly growing area! Add this high-income, low-maintenance property to your portfolio! Also offers excellent future short-term rental potential once tenants vacate, subject to applicable regulations. Incredible location- close to shops, grocery, and restaurants all along chicago and Grand Av! Please provide at least a 48-hour notice required for showings.", "lat": 41.8934688, "lon": -87.67270300000001, "images": ["mred/IMG-MRD12827411_0048be2caeb9b25c9cf4850e378a553509d784c1b0828194e40f66fe2bb69623.jpg", "mred/IMG-MRD12827411_e7bb71bdd385f8a32a8c8c7c2d7fed56dce4bd086801baceb178dd6c3c8486cb.jpg", "mred/IMG-MRD12827411_e76af6a01914030b49976556caa20151f2628b9f2ef15262269984b02b0a2aa9.jpg", "mred/IMG-MRD12827411_264ec777f8a1c4bade17ff53701e05f0af0383431a5643a96bfb83e4d327aad3.jpg", "mred/IMG-MRD12827411_a16af4768062a100f627001672d17413c323f70ebe411c9d19ad39481dcb495a.jpg", "mred/IMG-MRD12827411_9f57219557b5a71eb356e92ce130edfefdfeedc09aea00248a5568882d8358d7.jpg", "mred/IMG-MRD12827411_12aa50700194f830e482a1d9265ce2f54f19bea10ff4253d168ecf553a430bf9.jpg", "mred/IMG-MRD12827411_4f6747b06fcfb945082e4fa3fb9ede4deb59bdb67e1fa21f2f7d9570725b4470.jpg", "mred/IMG-MRD12827411_1c25c2c3f852bc423a85e3722b356f4d2bb949638518f70f03f51aec4805f0a0.jpg", "mred/IMG-MRD12827411_f20ba253a9037b477dbccd8e30438c5859c099cfdf8b95c06266a8ff89e054c3.jpg", "mred/IMG-MRD12827411_e0b440051bc28097d122eecbdfcfff29fa2732044cfdc43569cb5a7b97adb802.jpg", "mred/IMG-MRD12827411_b4b1e55152676946f0b1b0e0b3c541c8fa2a1af5960d98a94e794cd0d905b5b5.jpg", "mred/IMG-MRD12827411_137b54be696aed3be40e76cb446269730eebc6817245514c49709547c7dbc023.jpg", "mred/IMG-MRD12827411_04bf3c6b4240239ff09df6c0c57566edca752d0d2432f6d200c148fc915340f1.jpg", "mred/IMG-MRD12827411_1170b0b7d5fdae24d1e18546618f7b53cbe60f4a0e818be38710290e3a7d66e1.jpg", "mred/IMG-MRD12827411_d74c4c8ffbe2117aefe2b6f50733629864938a50f5781f60a24740e66d96bd1d.jpg", "mred/IMG-MRD12827411_c54f11e14f00deb44021e3dbbc9b628829729d127c0bab21b6f2d273574e6a48.jpg", "mred/IMG-MRD12827411_511b295cf83114c0eb933925e46b81f57bb46f0ca6287faec519bc64fe76356a.jpg", "mred/IMG-MRD12827411_56169b60bc892dafbb48f0ae02159a45f22020d861c8976c7c1d4dee94cd20bc.jpg", "mred/IMG-MRD12827411_5d42b456ce71798e48fbb7910cb57aa37facb64437fa4479271a8c9f42b4d519.jpg"], "unitRows": [{"unit": "Unit 1", "beds": 3, "baths": 1, "sqft": null, "rent": 3040, "lease": "Leased (per remarks)", "pays": "Electric, Gas, Internet"}, {"unit": "Unit 2", "beds": 3, "baths": 1, "sqft": null, "rent": 2800, "lease": "Leased (per remarks)", "pays": "Electric, Gas, Internet"}, {"unit": "Unit 3", "beds": 2, "baths": 1, "sqft": null, "rent": 2750, "lease": "Leased (per remarks)", "pays": "Electric, Gas, Internet"}]}, {"mls": "12819910", "status": "Under contract", "role": "Competition", "why": "Vacant brick 3-flat on Grand with a ground-floor space and rooftop deck. Under contract after 54 days.", "vs": "Inferior", "address": "2256 W Grand Avenue", "zip": "60612", "units": 3, "type": "3 Flat", "listPrice": 1000000, "originalPrice": 1000000, "soldPrice": null, "soldDate": null, "listDate": "2026-10-13", "dom": 54, "beds": 6, "baths": 3, "year": "1912", "exterior": "Brick", "basement": "Unfinished, Full", "parking": "None listed", "heating": "Forced Air", "lot": "2544 SQ FT", "taxes": 16453.12, "taxYear": "2025", "remarks": "Three floors of income potential, one rooftop to enjoy it from. Built in 1892, this classic brick 3-flat in West Town pairs a ground-floor space with two full-floor, 3-bedroom, 1-bath apartments above, plus lower-level storage, a great backyard, and a rooftop deck. The entire building is currently vacant, giving the next owner flexibility to live in one apartment and lease the other spaces, or lease all three units as an investment. The second and third floors each offer full-floor 1200 square foot apartments with three bedrooms and one bath. The third-floor apartment is more updated than the second, giving each residence its own character and appeal. Two of the building's three kitchens and all three bathrooms have been remodeled, adding updated spaces to the character of this historic walk-up.  Outdoor space is a standout, from the backyard to the rooftop deck and irrigated raised-bed garden. The backyard's wood bricks, originally from the Merchandise Mart's old driveway, add a distinctive piece of Chicago history. Enjoy space to gather, garden, and unwind without leaving home. Set in West Town near public transportation, Mitchell Elementary School, restaurants, and shops, 2256 W Grand is ready for its next chapter.", "lat": 41.8908832, "lon": -87.6839842, "images": ["mred/IMG-MRD12819910_6749123f70e656e98fc62efd9c6ae524ea93c9fd5a014a702e9bf67cd3ee31db.jpg", "mred/IMG-MRD12819910_73a181827c190634460209657ee5e867593d3d02055ab8a31662806953642f1f.jpg", "mred/IMG-MRD12819910_e5507ab56b65009dfa42b09582a15b2a51fd431cb5b12f657df51a0429a53ece.jpg", "mred/IMG-MRD12819910_15c00c4d00443062d8fc389d34c51021b9eb61288d850981b8b4f1db7228a60c.jpg", "mred/IMG-MRD12819910_8cc4fe1a64a819242c8e2e3559b1d368444b8b9460df14b26a52ca28d79e4214.jpg", "mred/IMG-MRD12819910_5f2d886705012ba8e911a12c58e241900723323a9d1325f6eb337c92c3a94b0e.jpg", "mred/IMG-MRD12819910_b3007a25a336442edd683dd0a2db3792331a246414c9d7358768e8be3e64c11c.jpg", "mred/IMG-MRD12819910_583b34923392097f898f801c1060f4b47ff18195b84cfbd9fa17136f96830628.jpg", "mred/IMG-MRD12819910_c0da7afc96649ecf9d826775bcd9cd8f227b1e4ae306659ecb9c78dc2f05ba25.jpg", "mred/IMG-MRD12819910_40ded311ce520633cf0a2f71945c286712b7fff7ba9bba35ec7b5a6a1d0189a1.jpg", "mred/IMG-MRD12819910_dc8ea609268660093e5b4aac2d71446aee304f1c935548de0787325e1dd9ab82.jpg", "mred/IMG-MRD12819910_c9821c2e446d0122faafe6c39e65e64b9fe176cc926729d04b0cbf2d166fd3c7.jpg", "mred/IMG-MRD12819910_bebffc2664e8e873e3bb12eb4d5d088f59e3ca4449f5a760242897dbb3ca3845.jpg", "mred/IMG-MRD12819910_bfb37edabc2e8685e9d5dc0c5e2b1b9d0c8087f76976f6013d2abe009ffa03f4.jpg", "mred/IMG-MRD12819910_8b9ca5ba0bc47475d73552a7325b7c3606240ef67a0544e65be6a84dbb94b355.jpg", "mred/IMG-MRD12819910_8118fe72ee3105b93659836657327da16a3ea029bd8e297481abadc7646690a7.jpg", "mred/IMG-MRD12819910_ce54eb4671b747e1b5640073e743741eb3d9237518295f1f2241626b267bcb22.jpg", "mred/IMG-MRD12819910_469e19ad2ff0c7ce8d6a4b5d5699145375c6dec522ddb8e41089c76d7fd0b5ec.jpg", "mred/IMG-MRD12819910_8a3126260ea941aabb2c8fc86d114150f24e3a98dd54118a631b8db39ce0e2fd.jpg", "mred/IMG-MRD12819910_7808869149e492b6a8acce843796e91894580d70ead930eee1df97d744a9be42.jpg"], "unitRows": []}, {"mls": "12756776", "status": "Under contract", "role": "Competition", "why": "Remodeled all-brick 4-flat with newer mechanicals, 0.5 mi away. Under contract.", "vs": "Inferior", "address": "2333 W Ohio Street", "zip": "60612", "units": 4, "type": "4 Flat", "listPrice": 1055000, "originalPrice": 1099000, "soldPrice": null, "soldDate": null, "listDate": "2026-09-13", "dom": 79, "beds": 6, "baths": 4, "year": "1880", "exterior": "Brick", "basement": "Unfinished, Partial", "parking": "2-car garage", "heating": "Gas, Forced Air", "lot": "2500", "taxes": 13934, "taxYear": "2025", "remarks": "Hot West Town/UK Village location. Recently remodeled all brick 4 flat with brand new multi million dollar homes all around. Building was updated with copper plumbing, newer HVAC system, updated electric and brand new rear porch. Separate furnaces and hot water tanks for all units. All units are remodeled central heat and air conditioning. Large 2 car garage currently vacant for extra income. Tenants pay all utilities including hot water.  Well maintained building in an amazing location off Grand Ave.", "lat": 41.8919288, "lon": -87.6856367, "images": ["mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4ba.jpg", "mred/IMG-MRD12756776_6aa762060238f90e0d119187.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4bd.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4c0.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4bc.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4be.jpg", "mred/IMG-MRD12756776_6aa762060238f90e0d119186.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4c1.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4bb.jpg", "mred/IMG-MRD12756776_6aa762427ad042a5c26defb5.jpg", "mred/IMG-MRD12756776_6aa762060238f90e0d119184.jpg", "mred/IMG-MRD12756776_6aa75e83e6e5b8205a1fd4bf.jpg", "mred/IMG-MRD12756776_6aa762060238f90e0d119185.jpg", "mred/IMG-MRD12756776_6aa762427ad042a5c26defb4.jpg", "mred/IMG-MRD12756776_6aa762427ad042a5c26defb6.jpg", "mred/IMG-MRD12756776_6aa762427ad042a5c26defb7.jpg"], "unitRows": []}, {"mls": "12810939", "status": "Active", "role": "Competition", "why": "Well-maintained brick 4-flat with below-market rents and room for garden units. Not renovated.", "vs": "Different", "address": "2241 W Rice Street", "zip": "60622", "units": 4, "type": "4 Flat", "listPrice": 1595000, "originalPrice": 1595000, "soldPrice": null, "soldDate": null, "listDate": "2026-11-30", "dom": 7, "beds": 9, "baths": 4, "year": "1913", "exterior": "Brick", "basement": "Other, Daylight", "parking": "None listed", "heating": "Indv Controls", "lot": "3,750 SF", "taxes": 19104, "taxYear": "2025", "remarks": "Well-maintained 4-unit brick apartment building located in the Ukrainian Village neighborhood of Chicago with significant upside in rents. Family owned for over 40 years. Desirable unit mix of two-bedroom and three-bedroom units with opportunity to add 5th and 6th units in garden level. Individual HVAC and hot water tanks; tenants pay their own heat, air conditioning and hot water. Replaced windows and mostly copper plumbing. On-site laundry facility and potential for rear off-street parking. Convenient access to Interstate 90, Interstate 290, the CTA Blue Line, Western Metra Station and the Chicago Avenue bus. Close proximity to Smith Park, Humboldt Park and numerous retail and dining options.", "lat": 41.8964682, "lon": -87.6835776, "images": ["mred/IMG-MRD12810939_da7adc685ac334ca7a99697398458711292177db1bac802d743517af7ef62aad.jpg", "mred/IMG-MRD12810939_92840812fea75e3e328ebd3171937d69535c98fa6eb678ab3461ef978683c616.jpg", "mred/IMG-MRD12810939_cb17b488129aa73155ae282a559ae7d4c910fae83abf6cf9f8a68d918b3b68ae.jpg", "mred/IMG-MRD12810939_32a1c26b67933188f370a6fe8dc158e8f0084b8a6488b00a3fb71c25c76b3b11.jpg", "mred/IMG-MRD12810939_83a69fdb273820fd144de831813504ee45dd32f63c4163ef20a69fcbe91f9680.jpg", "mred/IMG-MRD12810939_015f8c179728943f597fcce3edf750350038082d1956d0791db378c1a5644157.jpg", "mred/IMG-MRD12810939_6907b7187ac97355b7612487214f116b2b499dd5f10a0eaf71726863ba22fced.jpg", "mred/IMG-MRD12810939_30efa031a7948443bbf6da92bbfbd12cd87328c24c753fbbf843ef808945afa8.jpg", "mred/IMG-MRD12810939_f22c372e88779cc69870aae584152975c02bc8080e12e68f9fdde79083f8d366.jpg", "mred/IMG-MRD12810939_af390bc557a1ba37d4b31d608c97fd9435fe9ae7f0f4118d2341ce4e42284bd3.jpg", "mred/IMG-MRD12810939_5db3a3b5a837973a41f1ffd1249d42fb2387f666253c92b17bf51c4204c6a474.jpg", "mred/IMG-MRD12810939_5d534d2a809674ae9f729c692d6334aa2561774650323dcb4b9ce4f4b4e0ca43.jpg", "mred/IMG-MRD12810939_1aaa9f1bc1e214a3b506f4981d5daa7e833e1788522c7fc3557f491ded6cba62.jpg", "mred/IMG-MRD12810939_cf83a60823115644bd7e52d8a19d23148f9358246efc6bb0e74d3577c4694c9b.jpg", "mred/IMG-MRD12810939_4c77c1bb6da5ea08bb8e48ec2fc768517bcf92097a0e20dfceca91fde1c3d606.jpg", "mred/IMG-MRD12810939_68122d01554ef26d606df26ff02cfffc5c0eae9d53b1a80a75a67c80231d5add.jpg", "mred/IMG-MRD12810939_5917068072145a74fcc8670f92216c2862ef89a1f25584d5f72ef8f6eff20b6d.jpg", "mred/IMG-MRD12810939_ec8a45095fa30c022b2411586a9bbb111fa2a0be52d41e0ef1e9492303897290.jpg", "mred/IMG-MRD12810939_65ab41958ec141f129784ecc40a5bb11378e759c93eaf2d2807bbc4af580faaf.jpg", "mred/IMG-MRD12810939_f0af8043fd206115488d4062903d50b0ebf34248b1c8ac1af8af03d8e420c5ab.jpg"], "unitRows": []}], "method": ["Closed sales of 2 to 4 unit income properties within about 1 mile of the subject with 5 to 11 bedrooms, December 2025 to December 2026: 39 sales reviewed.", "Comps searched in two tiers: within 0.5 mile and 6 months first, then within 1 mile and 12 months. No renovated 3-flat sold in the closer tier, so the anchor and supporting comps are renovated 3-flats in Ukrainian Village 0.6 to 0.75 mile north.", "Six selected for unit count, renovation level, bedroom count, parking and distance; four competing listings shown for context.", "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.", "Market change since sale: not yet applied (0% per year). The MRED InfoSparks rate for West Town 2 to 4 units will be added, which raises each comp's adjusted price in proportion to months since sale.", "The anchor and supporting comps are brick buildings on 30 ft lots in the Ukrainian Village core with more baths. The subject is frame with vinyl siding on a shorter 25x95 lot but has a newer, top-to-bottom renovation and an owner duplex-up. Net, the subject sits at or slightly below these comps.", "Condition assessed from listing remarks; no interior inspection of any property.", "Data from the MRED MLS via Repliers, pulled December 19, 2026."]};
+const CDN = "https://cdn.repliers.io/";
+const img = (p, c) => /^https?:/.test(p) ? p : CDN + p + "?class=" + (c || "medium");
+const $ = s => document.querySelector(s);
+const money = n => n == null ? "&ndash;" : "$" + Math.round(n).toLocaleString();
+const k = n => "$" + Math.round(n / 1000) + "K";
+const esc = s => s === "&ndash;" ? s : String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : "&ndash;";
+const S = R.subject, SOLD = R.sold, ACT = R.actives, M = R.report, APP = M.appreciation;
+const AS_OF = new Date(APP.asOf + "T12:00:00");
+const ASOF_TXT = AS_OF.toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"});
+const monthsSince = x => x.soldDate ? Math.max(0, (AS_OF - new Date(x.soldDate + "T12:00:00")) / (86400000 * 30.4375)) : 0;
+const chg = x => APP.rate * monthsSince(x) / 12;
+const tadj = x => x.soldPrice ? x.soldPrice * (1 + chg(x)) : null;
+const otherAdj = x => (x.adjustments || []).reduce((a, b) => a + (b.amount || 0), 0);
+const adj = x => x.soldPrice ? tadj(x) + otherAdj(x) : null;
+const sMoney = n => (n < 0 ? "&minus;" : "+") + money(Math.abs(n));
+const adjList = x => (x.adjustments || []).length ? x.adjustments.map(a => esc(a.label) + " " + sMoney(a.amount)).join(", ") : "None";
+const r5 = v => Math.round(v / 5000) * 5000;
+const pctS = v => (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const chgTxt = x => x.soldPrice ? "<span class='" + (chg(x) >= 0 ? "up" : "down") + "'>" + pctS(chg(x)) + "</span> <span class='muted'>(" + Math.round(monthsSince(x)) + " mo)</span>" : "&ndash;";
+const HAS_ADJ = SOLD.some(c => (c.adjustments || []).length);
+const ADJ_LBL = HAS_ADJ ? "Adjusted value" : "Time-adjusted value";
+const CORE = SOLD.filter(c => c.role === "Anchor comp" || c.role === "Supporting");
+const V = {low: r5(Math.min(...CORE.map(adj))), high: r5(Math.max(...CORE.map(adj))), mid: Math.round(CORE.reduce((a, c) => a + adj(c), 0) / CORE.length)};
+S.key = "subject"; SOLD.forEach((c, i) => { c.key = "s" + i; c.n = i + 1; }); ACT.forEach((c, i) => { c.key = "a" + i; c.n = String.fromCharCode(65 + i); });
+const ALL = [S, ...SOLD, ...ACT];
+const SELLER = M.mode === "seller", LISTWORD = SELLER ? "Suggested list price" : "List price";
+const AREA_TXT = APP.label || "2 to 4 unit buildings priced $439K and up in Humboldt Park";
+const byKey = key => ALL.find(x => x.key === key);
+const pill = x => x.key === "subject" ? '<span class="pill subj">Subject</span>' : x.status === "Sold" ? '<span class="pill sold">Sold</span>' : x.status === "Under contract" ? '<span class="pill uc">Under contract</span>' : '<span class="pill act">Active</span>';
+const ratio = x => x.soldPrice && x.listPrice ? x.soldPrice / x.listPrice : null;
+const ratioTxt = x => { const r = ratio(x); if (!r) return "&ndash;"; const p = (r * 100).toFixed(1) + "%"; return '<span class="' + (r >= 1 ? "up" : "down") + '">' + p + "</span>"; };
+const price = x => x.soldPrice || x.listPrice;
+const perUnit = x => x.units ? money(price(x) / x.units) : "&ndash;";
+function rentInfo(x) {
+  const rows = x.unitRows || [], rep = rows.filter(u => u.rent > 0), total = rep.reduce((a, u) => a + u.rent, 0), n = x.units || rows.length;
+  return {total, reported:rep.length, n, ratio: total ? total / price(x) : null, full: rep.length > 0 && rep.length >= n};
+}
+function rentTxt(x) { const r = rentInfo(x); if (!r.total) return "<span class='muted'>Not reported</span>"; return money(r.total) + "/mo" + (r.full ? "" : " <span class='muted'>(" + r.reported + " of " + r.n + " units)</span>"); }
+function rtpTxt(x, short) {
+  const r = rentInfo(x); if (!r.ratio) return "<span class='muted'>" + (short ? "Rents n/a" : "Not reported") + "</span>";
+  const p = (r.ratio * 100).toFixed(2) + "%";
+  return "<b>" + p + "</b>" + (r.full ? "" : " <span class='muted'>(partial" + (short ? "" : ": " + r.reported + " of " + r.n + " units reported, understates true ratio") + ")</span>");
+}
+function dist(x) { if (x.key === "subject") return "&ndash;"; const dLat = (x.lat - S.lat) * 69, dLon = (x.lon - S.lon) * 51.6; return Math.sqrt(dLat * dLat + dLon * dLon).toFixed(2) + " mi"; }
+
+// header
+$("#agentName").textContent = M.agent.name; $("#agentCo").textContent = M.agent.team + ", " + M.agent.brokerage;
+$("#asof").innerHTML = "&#128197; Market data current as of " + ASOF_TXT;
+const FOR = (() => { try { const v = new URLSearchParams(location.search).get("for"); return v === null ? M.preparedFor : v.trim(); } catch (_) { return M.preparedFor; } })();
+$("#prepared").textContent = (FOR ? "Prepared for " + FOR + " · " : "") + "Information as of " + ASOF_TXT;
+$("#hero").style.backgroundImage = "url('" + img(S.images[0], "large") + "')";
+$("#heroTitle").textContent = S.address.replace(" Avenue", " Ave");
+$("#heroSub").textContent = "Chicago, IL " + S.zip + " · " + S.units + "-unit " + S.exterior.toLowerCase() + " building · " + (SELLER ? "Not yet on market · Suggested list price " : "Listed at ") + money(S.listPrice).replace("&ndash;", "");
+if (SELLER) $("#vListLbl").textContent = LISTWORD;
+
+// overview
+$("#vRange").innerHTML = k(V.low) + " to " + k(V.high); $("#vMid").innerHTML = money(V.mid);
+$("#vAdjNote").textContent = "Comps adjusted " + pctS(APP.rate) + "/yr for market change since sale" + (HAS_ADJ ? ", plus feature adjustments where noted" : "");
+$("#mathTitle").textContent = "How we got " + money(V.mid);
+$("#mathTable").innerHTML = "<tr><th>Comp</th><th>Sold</th><th>Months since sale</th><th>Market change</th>" + (HAS_ADJ ? "<th>Other adjustments</th>" : "") + "<th>" + ADJ_LBL + "</th></tr>" +
+  CORE.map(c => "<tr style='cursor:pointer' onclick=\"openDetail('" + c.key + "')\"><td><b>" + esc(c.address.replace(" Avenue", "")) + "</b><div class='muted' style='font-size:13px'>" + esc(c.role) + "</div></td><td>" + money(c.soldPrice) + "<div class='muted' style='font-size:13px'>" + fmtDate(c.soldDate) + "</div></td><td>" + monthsSince(c).toFixed(1) + "</td><td><span class='" + (chg(c) >= 0 ? "up" : "down") + "'>" + pctS(chg(c)) + "</span></td>" + (HAS_ADJ ? "<td>" + adjList(c) + "</td>" : "") + "<td><b>" + money(adj(c)) + "</b></td></tr>").join("") +
+  "<tr><td colspan='" + (HAS_ADJ ? 5 : 4) + "'><b>Average of the " + CORE.length + " closest comps = most likely value</b></td><td><b>" + money(V.mid) + "</b></td></tr>";
+$("#mathNote").innerHTML = "Adjusted price = sold price &times; (1 + " + pctS(APP.rate).replace("+", "") + " &times; months since sale &divide; 12)" + (HAS_ADJ ? " + other adjustments (for example, a garage the subject does not have)" : "") + ". The range is the lowest and highest adjusted price of these comps. <b>This information is as of " + ASOF_TXT + ".</b>";
+$("#vList").innerHTML = money(S.listPrice);
+{ const d = S.listPrice / V.mid - 1; $("#vListNote").textContent = Math.abs(d) < 0.01 ? "In line with the most likely value" : Math.round(Math.abs(d) * 100) + "% " + (d > 0 ? "above" : "below") + " the most likely value"; }
+$("#vMed").innerHTML = money(M.market.medianNear);
+$("#vMedNote").textContent = M.market.countNear + " income-property sales within " + M.market.radiusNear + ", past 12 months";
+{ const an = SOLD.find(c => c.role === "Anchor comp"), d = S.listPrice / V.mid - 1;
+  $("#summary").textContent = "Adjusted for market " + (APP.rate >= 0 ? "appreciation" : "change") + " since each sale (" + pctS(APP.rate) + " per year for " + AREA_TXT + ")" + (HAS_ADJ ? " and for features the subject lacks, such as a garage" : "") + ", the closest comparable sales support a value of " + k(V.low) + " to " + k(V.high) + ", most likely around " + money(V.mid) + ". " + (SELLER ? "A suggested list price of " : "The list price of ") + k(S.listPrice) + " is " + (Math.abs(d) < 0.01 ? "in line with that value" : Math.round(Math.abs(d) * 100) + "% " + (d > 0 ? "above" : "below") + " it") + ". The closest match, " + an.address.replace(" Avenue", "") + ", sold for " + k(an.soldPrice) + " " + Math.round(monthsSince(an)) + " months ago, which is about " + k(adj(an)) + " in today's market" + ((an.adjustments || []).length ? " after adjusting for " + an.adjustments.map(x => "the " + x.label.toLowerCase()).join(" and ") : "") + ". This information is as of " + ASOF_TXT + "."; }
+const subjFacts = [["Units", S.unitsLabel || (S.units + (S.gardenUnit ? " + garden in-law" : ""))], ["Beds / baths", S.beds + " / " + S.baths], ["Year built", S.year], ["Exterior", S.exterior], ["Lot", S.lot], ["Parking", S.parking], ["Days on market", SELLER ? "Not yet listed" : S.dom], ["Taxes (" + S.taxYear + ")", money(S.taxes) + "*"], ["Existing rent-to-price ratio", rtpTxt(S, true)]];
+$("#subjFacts").innerHTML = subjFacts.map(f => "<div><div class='lbl'>" + f[0] + "</div><div class='v'>" + f[1] + "</div></div>").join("");
+function card(x) {
+  const sub = x.status === "Sold" ? "Sold " + fmtDate(x.soldDate) + " · " + ratioTxt(x) + " of list" : x.status + " · " + x.dom + " days";
+  return "<div class='ccard' onclick=\"openDetail('" + x.key + "')\"><img loading='lazy' src='" + img(x.images[0]) + "' alt=''><div class='b'>" +
+    "<div style='display:flex;justify-content:space-between;align-items:center'>" + pill(x) + "<span class='lbl'>" + esc(x.role) + "</span></div>" +
+    "<div class='p' style='margin-top:8px'>" + money(price(x)) + "</div><div style='font-weight:600'>" + x.n + ". " + esc(x.address) + "</div>" +
+    "<div class='muted' style='font-size:14px;margin-top:4px'>" + sub + "</div>" +
+    (x.soldPrice ? "<div class='tav'><div><div class='tav-l'>" + ADJ_LBL + "</div><div class='tav-v'>" + money(adj(x)) + "</div></div><div class='tav-c'>" + pctS(chg(x)) + "<br>over " + Math.round(monthsSince(x)) + " mo" + ((x.adjustments || []).length ? "<br>" + adjList(x) : "") + "</div></div>" : "") +
+    "<div class='muted' style='font-size:14px;margin-top:6px'>" + x.units + " units · " + x.beds + " bd / " + x.baths + " ba · " + esc(x.parking) + "</div>" +
+    "<div style='font-size:14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)'>Existing rent-to-price ratio: " + rtpTxt(x, true) + "</div></div></div>";
+}
+$("#soldCards").innerHTML = SOLD.map(card).join(""); $("#actCards").innerHTML = ACT.map(card).join("");
+
+// side by side
+const ROWS = [
+  ["", x => "<td class='pic'>" + (x.images[0] ? "<img loading='lazy' src='" + img(x.images[0]) + "' alt=''>" : "<div class='noimg'></div>") + "</td>", true],
+  ["Property", x => "<div>" + pill(x) + "</div><div class='addr' style='margin-top:6px'>" + (x.n ? x.n + ". " : "") + esc(x.address) + "</div><span class='open'>Details &rarr;</span>"],
+  ["Units", x => x.units + (x.type ? " <span class='muted'>(" + esc(x.type) + ")</span>" : "")],
+  ["Basement", x => esc(x.basement || "None")],
+  ["List price", x => money(x.listPrice)],
+  ["Sold price", x => x.soldPrice ? "<b>" + money(x.soldPrice) + "</b>" : "&ndash;"],
+  ["Market change since sale", chgTxt],
+  ...(HAS_ADJ ? [["Other adjustments", x => x.soldPrice ? adjList(x) : "&ndash;"]] : []),
+  [ADJ_LBL, x => x.soldPrice ? "<b>" + money(adj(x)) + "</b>" : "&ndash;"],
+  ["Sold vs. list", ratioTxt],
+  ["Existing rents", rentTxt],
+  ["Existing rent-to-price ratio", x => rtpTxt(x, true)],
+  ["Days on market", x => x.dom ?? "&ndash;"],
+  ["Sold date", x => x.soldDate ? fmtDate(x.soldDate) : "&ndash;"],
+  ["Beds / baths", x => x.beds + " / " + x.baths],
+  ["Parking", x => esc(x.parking)],
+  ["Lot", x => esc(x.lot || "&ndash;")],
+  ["Year built", x => esc(x.year || "&ndash;")],
+  ["Exterior", x => esc(x.exterior || "&ndash;")],
+  ["Taxes", x => money(x.taxes) + (x.taxYear ? " <span class='muted'>(" + x.taxYear + ")</span>" : "")],
+  ["Distance", dist],
+  ["vs. subject", x => x.vs ? "<b>" + esc(x.vs) + "</b>" : "&ndash;"]
+];
+let filt = "sold";
+function drawSbs() {
+  const cols = [S, ...(filt === "sold" ? SOLD : filt === "active" ? ACT : [...SOLD, ...ACT])];
+  $("#sbsTable").innerHTML = ROWS.map(r => "<tr><th class='rowh'>" + r[0] + "</th>" + cols.map(x => {
+    const cell = r[1](x); const cls = "col" + (x.key === "subject" ? " subj" : "");
+    return r[2] ? cell.replace("<td class='pic'>", "<td class='pic " + cls + "' onclick=\"openDetail('" + x.key + "')\">") : "<td class='" + cls + "' onclick=\"openDetail('" + x.key + "')\">" + cell + "</td>";
+  }).join("") + "</tr>").join("");
+}
+document.querySelectorAll("#seg button").forEach(b => b.onclick = () => { filt = b.dataset.f; document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b)); drawSbs(); });
+drawSbs();
+
+// detail
+let gi = 0, cur = null;
+function openDetail(key) {
+  if (map) map.closePopup(); cur = byKey(key); gi = 0; renderDetail(); $("#detail").classList.add("on"); drawDetailMap(); $("#detail").scrollTop = 0; document.body.style.overflow = "hidden";
+  history.replaceState(null, "", "#p-" + key);
+}
+function closeDetail() { $("#detail").classList.remove("on"); document.body.style.overflow = ""; history.replaceState(null, "", "#" + (curView || "overview")); }
+function renderDetail() {
+  const x = cur, ims = x.images || [];
+  const facts = [["Status", pill(x)], [x.key === "subject" ? LISTWORD : "List price", money(x.listPrice)], ["Sold price", x.soldPrice ? money(x.soldPrice) : "&ndash;"], ["Sold vs. list", ratioTxt(x)],
+    ["Original list price", money(x.originalPrice || x.listPrice)], ["Existing monthly rents", rentTxt(x)], ["Existing rent-to-price ratio", rtpTxt(x)], ["Days on market", x.dom ?? "&ndash;"], ["Listed", fmtDate(x.listDate)],
+    ["Sold", x.soldDate ? fmtDate(x.soldDate) : "&ndash;"], ["Market change since sale", chgTxt(x)], ...(HAS_ADJ && x.soldPrice ? [["Other adjustments", adjList(x)]] : []), [ADJ_LBL, x.soldPrice ? "<b>" + money(adj(x)) + "</b>" : "&ndash;"], ["Units", x.units + (x.type ? " (" + esc(x.type) + ")" : "")], ["Basement", esc(x.basement || "None")], ["Beds / baths", x.beds + " / " + x.baths],
+    ["Parking", esc(x.parking)], ["Lot", esc(x.lot || "&ndash;")], ["Year built", esc(x.year || "&ndash;")], ["Exterior", esc(x.exterior || "&ndash;")],
+    ["Heating", esc(x.heating || "&ndash;")], ["Taxes", money(x.taxes) + (x.taxYear ? " (" + x.taxYear + ")" : "")], ["Distance from subject", dist(x)], ["MLS #", esc(x.mls)]];
+  const ur = x.unitRows || [];
+  const units = ur.length ? "<h3 style='font-size:20px;margin-top:8px'>Unit breakdown and rents</h3><div style='overflow-x:auto'><table class='units'><tr><th>Unit</th><th>Beds</th><th>Baths</th><th>Sq ft</th><th>Rent</th><th>Lease</th><th>Tenant pays</th></tr>" +
+    ur.map(u => "<tr><td>" + esc(u.unit) + "</td><td>" + (u.beds ?? "&ndash;") + "</td><td>" + (u.baths ?? "&ndash;") + "</td><td>" + (u.sqft ? u.sqft.toLocaleString() : "&ndash;") + "</td><td>" + (u.rent ? money(u.rent) : "<span class='muted'>&ndash;</span>") + "</td><td>" + esc(u.lease || "&ndash;") + "</td><td>" + esc((u.pays || "").replace(/,/g, ", ")) + "</td></tr>").join("") +
+    "</table></div>" + (x.extraUnitNote ? "<p class='muted' style='font-size:14px;margin-top:-8px'>" + esc(x.extraUnitNote) + "</p>" : "") +
+    "<p class='muted' style='font-size:13px'>Rents as reported by the listing agent in the MLS. Rent-to-price ratio = total reported monthly rent &divide; " + (x.soldPrice ? "sold" : "list") + " price.</p>" : "";
+  const idx = ALL.indexOf(x), prev = ALL[(idx - 1 + ALL.length) % ALL.length], next = ALL[(idx + 1) % ALL.length];
+  $("#dcontent").innerHTML =
+    "<div class='gal'>" + (ims.length ? "<img id='gimg' src='" + img(ims[0], "large") + "' alt=''>" : "<div style='height:200px'></div>") +
+    (ims.length > 1 ? "<button class='prev' onclick='gstep(-1)'>&#8249;</button><button class='next' onclick='gstep(1)'>&#8250;</button><div class='count' id='gcount'>1 / " + ims.length + "</div>" : "") + "</div>" +
+    (ims.length > 1 ? "<div class='thumbs' id='thumbs'>" + ims.map((p, i) => "<img loading='lazy' src='" + img(p, "small") + "' class='" + (i ? "" : "on") + "' onclick='gset(" + i + ")' alt=''>").join("") + "</div>" : "") +
+    "<div class='dbody'><div class='lbl'>" + esc(x.role || "") + "</div><h2 style='font-size:30px;margin:4px 0'>" + esc(x.address) + "</h2><div class='muted'>Chicago, IL " + esc(x.zip) + "</div>" +
+    (x.why ? "<div class='card' style='margin-top:16px'><div class='lbl'>Compared with the subject: " + esc(x.vs) + "</div><p style='margin:6px 0 0'>" + esc(x.why) + "</p></div>" : "") +
+    (x.taxNote ? "<p class='muted' style='font-size:14px'>* " + esc(x.taxNote) + "</p>" : "") +
+    "<div class='facts'>" + facts.map(f => "<div><div class='lbl'>" + f[0] + "</div><div class='v'>" + f[1] + "</div></div>").join("") + "</div>" +
+    "<h3 style='font-size:20px;margin-top:8px'>" + (x.key === "subject" ? "Location" : "Location vs. the subject") + "</h3><div id='dmap'></div>" +
+    (x.key === "subject" ? "" : "<p class='muted' style='font-size:13px;margin-top:0'>Straight-line distance from the subject (&#9733;): <b>" + dist(x) + "</b>. Driving or walking distance is longer.</p>") + units +
+    (x.showing ? "<p><b>Showings:</b> " + esc(x.showing) + "</p>" : "") +
+    "<h3 style='font-size:20px'>Listing remarks</h3><p style='line-height:1.6'>" + esc(x.remarks) + "</p>" +
+    "<div class='dnav'><button class='btn' onclick=\"openDetail('" + prev.key + "')\">&larr; " + esc(prev.address.split(" ").slice(0, 3).join(" ")) + "</button><button class='btn' onclick=\"openDetail('" + next.key + "')\">" + esc(next.address.split(" ").slice(0, 3).join(" ")) + " &rarr;</button></div></div>";
+}
+let dmap = null;
+function drawDetailMap() {
+  if (dmap) { dmap.remove(); dmap = null; }
+  const el = document.getElementById("dmap"); if (!el || typeof L === "undefined") return;
+  const x = cur, isS = x.key === "subject";
+  dmap = L.map(el, {scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors", maxZoom:19}).addTo(dmap);
+  const pin = (y, cls, label, z) => L.marker([y.lat, y.lon], {icon:L.divIcon({className:"", html:"<div class='" + cls + "'>" + label + "</div>", iconSize:[36, 36], iconAnchor:[18, 18]}), zIndexOffset:z, title:y.address}).addTo(dmap);
+  pin(S, "pin s", "&#9733;", 1000);
+  if (isS) { dmap.setView([S.lat, S.lon], 16); return; }
+  const cls = x.status === "Sold" ? "pin" : x.status === "Under contract" ? "pin u" : "pin a";
+  pin(x, cls, x.n, 0);
+  L.polyline([[S.lat, S.lon], [x.lat, x.lon]], {color:"#1c2530", weight:3, dashArray:"6 8", opacity:.8}).addTo(dmap)
+    .bindTooltip(dist(x), {permanent:true, direction:"center", className:"dlbl"});
+  dmap.fitBounds([[S.lat, S.lon], [x.lat, x.lon]], {padding:[50, 50], maxZoom:17});
+}
+function gset(i) { const ims = cur.images; gi = (i + ims.length) % ims.length; $("#gimg").src = img(ims[gi], "large"); $("#gcount").textContent = (gi + 1) + " / " + ims.length;
+  document.querySelectorAll("#thumbs img").forEach((t, j) => t.classList.toggle("on", j === gi)); const t = document.querySelectorAll("#thumbs img")[gi]; if (t && t.scrollIntoView) t.scrollIntoView({block:"nearest", inline:"center"}); }
+function gstep(d) { gset(gi + d); }
+document.addEventListener("keydown", e => { if (!$("#detail").classList.contains("on")) return; if (e.key === "Escape") closeDetail(); if (e.key === "ArrowRight") gstep(1); if (e.key === "ArrowLeft") gstep(-1); });
+let tx = null; document.addEventListener("touchstart", e => { if (e.target.id === "gimg") tx = e.touches[0].clientX; }, {passive:true});
+document.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) gstep(dx < 0 ? 1 : -1); tx = null; });
+
+// pricing
+(function () {
+  const allP = [...SOLD.map(adj), S.listPrice, V.low, V.high], lo = Math.floor(Math.min(...allP) * 0.95 / 20000) * 20000, hi = Math.ceil(Math.max(...allP) * 1.03 / 20000) * 20000, pos = v => ((v - lo) / (hi - lo) * 100) + "%";
+  let h = "<div class='bar'></div><div class='band' style='left:" + pos(V.low) + ";width:calc(" + pos(V.high) + " - " + pos(V.low) + ")'></div>";
+  SOLD.forEach(c => { h += "<div class='dot" + (c.role === "Anchor comp" ? " anchor" : "") + "' style='left:" + pos(adj(c)) + "' title='" + esc(c.address) + ": " + money(adj(c)) + " today" + "' onclick=\"openDetail('" + c.key + "')\"><span>" + c.n + "</span></div>"; });
+  h += "<div class='list' style='left:" + pos(S.listPrice) + "'><span>" + (SELLER ? "Suggested " : "List ") + k(S.listPrice) + "</span></div>";
+  h += "<div style='position:absolute;left:0;bottom:0;font-size:12px;color:var(--muted)'>" + k(lo) + "</div><div style='position:absolute;right:0;bottom:0;font-size:12px;color:var(--muted)'>" + k(hi) + "</div>";
+  $("#range").innerHTML = h;
+  const avg = SOLD.reduce((a, c) => a + adj(c), 0) / SOLD.length, avgR = SOLD.reduce((a, c) => a + ratio(c), 0) / SOLD.length, avgD = Math.round(SOLD.reduce((a, c) => a + c.dom, 0) / SOLD.length);
+  $("#pricingStats").innerHTML = [["Average comp sale, adjusted to today", money(avg)], ["Market appreciation used", pctS(APP.rate) + "/yr"], ["Average sold vs. list", (avgR * 100).toFixed(1) + "%"], ["Average days on market", avgD], ["Median time to sell (1 mi)", M.market.medianDom + " days"], ["Avg existing rent-to-price ratio", (() => { const f = SOLD.filter(c => rentInfo(c).full); return f.length ? (f.reduce((a, c) => a + rentInfo(c).ratio, 0) / f.length * 100).toFixed(2) + "%<div class='muted' style='font-size:13px;font-weight:500;font-family:Inter'>" + f.length + " sold comps with full rent rolls</div>" : "n/a"; })()]]
+    .map(s => "<div class='card'><div class='lbl'>" + s[0] + "</div><div class='big' style='font-size:32px'>" + s[1] + "</div></div>").join("");
+  $("#adjTable").innerHTML = "<tr><th>#</th><th>Property</th><th>Sold</th><th>Today</th><th>Compared with subject</th></tr>" +
+    SOLD.map(c => "<tr style='cursor:pointer' onclick=\"openDetail('" + c.key + "')\"><td>" + c.n + "</td><td><b>" + esc(c.address) + "</b><div class='muted' style='font-size:13px'>" + esc(c.why) + "</div></td><td>" + money(c.soldPrice) + "<div class='muted' style='font-size:13px'>" + fmtDate(c.soldDate) + "</div></td><td><b>" + money(adj(c)) + "</b><div style='font-size:13px'>" + chgTxt(c) + ((c.adjustments || []).length ? "<br>" + adjList(c) : "") + "</div></td><td><b>" + esc(c.vs) + "</b><div class='muted' style='font-size:13px'>" + esc(c.role) + "</div></td></tr>").join("");
+})();
+
+// about
+$("#method").innerHTML = R.method.map(m => "<li>" + esc(m) + "</li>").join("");
+$("#contact").innerHTML = "<b>" + esc(M.agent.name) + "</b>, " + esc(M.agent.team) + ", " + esc(M.agent.brokerage) + "<br>" + esc(M.agent.email);
+$("#foot").innerHTML = esc(M.agent.name) + " &middot; " + esc(M.agent.team) + " &middot; " + esc(M.agent.brokerage) + "<br>Market appreciation: " + esc(APP.source) + ". Data: MRED MLS via Repliers, " + esc(M.prepared) + ". Broker opinion, not an appraisal. Information deemed reliable but not guaranteed.";
+
+// map
+let map = null;
+function drawMap() {
+  if (map || typeof L === "undefined") { if (map) map.invalidateSize(); return; }
+  map = L.map("map", {scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors", maxZoom:19}).addTo(map);
+  const pts = [];
+  ALL.forEach(x => {
+    const cls = x.key === "subject" ? "pin s" : x.status === "Sold" ? "pin" : x.status === "Under contract" ? "pin u" : "pin a";
+    const label = x.key === "subject" ? "&#9733;" : x.n;
+    const m = L.marker([x.lat, x.lon], {icon:L.divIcon({className:"", html:"<div class='" + cls + "'>" + label + "</div>", iconSize:[36, 36], iconAnchor:[18, 18]}), zIndexOffset: x.key === "subject" ? 1000 : 0}).addTo(map);
+    m.bindPopup("<div style='width:200px'><img src='" + img(x.images[0], "small") + "' style='width:100%;height:110px;object-fit:cover;border-radius:6px'><b>" + esc(x.address) + "</b><br>" + money(price(x)) + " &middot; " + (x.status === "Sold" ? "Sold" : x.key === "subject" ? "Subject" : x.status) + "<br><a href='#' onclick=\"openDetail('" + x.key + "');return false\">Details</a></div>");
+    pts.push([x.lat, x.lon]);
+  });
+  map.fitBounds(pts, {padding:[40, 40]});
+}
+
+// routing
+let curView = "overview";
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith("p-") && byKey(h.slice(2))) { if (!$("#detail").classList.contains("on")) openDetail(h.slice(2)); return; }
+  const v = ["overview", "comps", "map-view", "pricing", "about"].includes(h) ? h : "overview";
+  curView = v; closeDetailSilently();
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  $("#hero").style.display = v === "overview" ? "" : "none";
+  if (v === "map-view") setTimeout(drawMap, 50);
+}
+function closeDetailSilently() { $("#detail").classList.remove("on"); document.body.style.overflow = ""; }
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
