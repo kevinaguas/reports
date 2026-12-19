@@ -19,10 +19,10 @@
    "countWide": 39
   },
   "appreciation": {
-   "rate": 0.0,
+   "rate": 0.122,
    "asOf": "2026-12-19",
-   "label": "West Town (rate pending MRED InfoSparks update)",
-   "source": "No time adjustment applied yet. The MRED InfoSparks 12-month median price change for 2 to 4 unit buildings in MLS area West Town will be added"
+   "label": "West Town 2 to 4 units",
+   "source": "12.2% per year market appreciation rate for West Town 2 to 4 unit buildings, as provided by Kevin Waters, December 19, 2026"
   }
  },
  "subject": {
@@ -837,7 +837,7 @@
   "Comps searched in two tiers: within 0.5 mile and 6 months first, then within 1 mile and 12 months. No renovated 3-flat sold in the closer tier, so the anchor and supporting comps are renovated 3-flats in Ukrainian Village 0.6 to 0.75 mile north.",
   "Six selected for unit count, renovation level, bedroom count, parking and distance; four competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
-  "Market change since sale: not yet applied (0% per year). The MRED InfoSparks rate for West Town 2 to 4 units will be added, which raises each comp's adjusted price in proportion to months since sale.",
+  "Market change since sale: each sold comp is adjusted to today at 12.2% per year for West Town 2 to 4 unit buildings, prorated by months since the sale. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
   "The anchor and supporting comps are brick buildings on 30 ft lots in the Ukrainian Village core with more baths. The subject is frame with vinyl siding on a shorter 25x95 lot but has a newer, top-to-bottom renovation and an owner duplex-up. Net, the subject sits at or slightly below these comps.",
   "Condition assessed from listing remarks; no interior inspection of any property.",
   "Data from the MRED MLS via Repliers, pulled December 19, 2026."
