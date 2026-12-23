@@ -166,7 +166,8 @@
      "lease": "Vacant at sale",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-07-31"
   },
   {
    "mls": "12661573",
@@ -244,7 +245,8 @@
      "lease": "Vacant at sale",
      "pays": "None"
     }
-   ]
+   ],
+   "closeDate": "2026-07-21"
   },
   {
    "mls": "12545603",
@@ -316,7 +318,8 @@
      "lease": "Not stated",
      "pays": "Electric, gas, water"
     }
-   ]
+   ],
+   "closeDate": "2026-03-23"
   },
   {
    "mls": "12728227",
@@ -394,7 +397,8 @@
      "lease": "Vacant at sale",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-09-25"
   },
   {
    "mls": "12769620",
@@ -472,7 +476,8 @@
      "lease": "New, vacant",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-12-04"
   },
   {
    "mls": "12669685",
@@ -525,7 +530,8 @@
      "lease": "Month to month",
      "pays": "Electric, gas"
     }
-   ]
+   ],
+   "closeDate": "2026-09-17"
   }
  ],
  "actives": [
@@ -719,7 +725,7 @@
   "Closed sales of 2 to 4 unit income properties in ZIPs 60612 and 60624 with 3 to 8 bedrooms, December 2025 to December 2026: 131 sales reviewed, 104 of them 2-unit buildings.",
   "The value range comes from three main comps (2702 W Adams, 3139 W Washington, 3107 W Flournoy), chosen for location, layout and renovated condition. An upper bound, a new-construction ceiling and an as-is floor on the subject's own block are shown for reference, plus three competing listings.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
-  "Market change since sale: each sold comp is adjusted to today using an agent-estimated market appreciation rate for 2 to 4 unit buildings in East Garfield Park (not pulled from InfoSparks for this report) (+3.0% per year), prorated by months since the sale went under contract. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
+  "Market change since contract date: each sold comp is adjusted to today using an agent-estimated market appreciation rate for 2 to 4 unit buildings in East Garfield Park (not pulled from InfoSparks for this report) (+3.0% per year), prorated by months since each comp went under contract. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
   "Garage adjustment: the subject has two outdoor parking spaces but no garage, so $20,000 is subtracted from every comp that has a garage. This is an agent estimate of what a 2-car garage adds over a parking pad, not a measured paired-sales figure.",
   "Basement: the subject has no basement. Most renovated comps have a finished lower level that adds bedrooms and living space. No dollar adjustment is made for this, so the comps' adjusted values lean high for the subject.",
   "Sold prices are shown before seller credits. Three of the comps closed with credits of $5,000 to $15,000, so net prices were slightly lower.",

@@ -173,7 +173,8 @@
      "lease": "Vacant",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-01-05"
   },
   {
    "mls": "12610235",
@@ -250,7 +251,8 @@
      "lease": "Month to month",
      "pays": "Electric,Gas,Heat"
     }
-   ]
+   ],
+   "closeDate": "2026-05-20"
   },
   {
    "mls": "12723474",
@@ -327,7 +329,8 @@
      "lease": "",
      "pays": "All,Electric,Gas,Heat,Parking"
     }
-   ]
+   ],
+   "closeDate": "2026-09-22"
   },
   {
    "mls": "12574455",
@@ -404,7 +407,8 @@
      "lease": "Lease to 03/27",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-04-23"
   },
   {
    "mls": "12536307",
@@ -471,7 +475,8 @@
      "lease": "",
      "pays": "Electric,Gas"
     }
-   ]
+   ],
+   "closeDate": "2026-02-27"
   },
   {
    "mls": "12428887",
@@ -548,7 +553,8 @@
      "lease": "Month to month",
      "pays": "Electric,Gas,Heat"
     }
-   ]
+   ],
+   "closeDate": "2026-04-10"
   }
  ],
  "actives": [
@@ -794,7 +800,7 @@
   "Closed sales of 2 to 4 unit income properties in ZIP 60651 with 5 to 9 bedrooms, November 2025 to October 2026: 89 sales reviewed.",
   "Six selected for unit count, age, construction, garden-level setup, parking and distance; four competing active listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
-  "Market change since sale: each sold comp is adjusted to today using the 12-month change in median sale price for 2 to 4 unit buildings priced $439,000 and up in Humboldt Park from MRED InfoSparks (+6.6% per year), prorated by months since the sale. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
+  "Market change since contract date: each sold comp is adjusted to today using the 12-month change in median sale price for 2 to 4 unit buildings priced $439,000 and up in Humboldt Park from MRED InfoSparks (+6.6% per year), prorated by months since each comp went under contract. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
   "Condition assessed from listing remarks and photos; no interior inspection of any property.",
   "Data from the MRED MLS via Repliers, pulled November 5 to 8, 2026."
  ]

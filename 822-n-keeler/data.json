@@ -185,7 +185,8 @@
      "lease": "Not disclosed",
      "pays": "None"
     }
-   ]
+   ],
+   "closeDate": "2026-09-04"
   },
   {
    "mls": "12761932",
@@ -263,7 +264,8 @@
      "lease": "Not disclosed",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-11-10"
   },
   {
    "mls": "12530396",
@@ -344,7 +346,8 @@
      "lease": "2/26",
      "pays": "Electric,Gas"
     }
-   ]
+   ],
+   "closeDate": "2026-03-12"
   },
   {
    "mls": "12665538",
@@ -425,7 +428,8 @@
      "lease": "12/25",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-07-21"
   },
   {
    "mls": "12599122",
@@ -502,7 +506,8 @@
      "lease": "02/25",
      "pays": "Other"
     }
-   ]
+   ],
+   "closeDate": "2026-04-14"
   },
   {
    "mls": "12553764",
@@ -578,7 +583,8 @@
      "lease": "Not disclosed",
      "pays": "None"
     }
-   ]
+   ],
+   "closeDate": "2026-03-27"
   }
  ],
  "actives": [

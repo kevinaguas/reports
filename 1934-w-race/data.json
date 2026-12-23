@@ -186,7 +186,8 @@
      "lease": "Lease to 08/26",
      "pays": "Electric,Gas,Heat"
     }
-   ]
+   ],
+   "closeDate": "2026-05-26"
   },
   {
    "mls": "12581633",
@@ -267,7 +268,8 @@
      "lease": "Lease to 06/27",
      "pays": "Electric,Gas,Heat"
     }
-   ]
+   ],
+   "closeDate": "2026-05-06"
   },
   {
    "mls": "12576570",
@@ -348,7 +350,8 @@
      "lease": "Vacant, listed at $3,100",
      "pays": "Electric,Gas,Heat,Parking,Other"
     }
-   ]
+   ],
+   "closeDate": "2026-04-03"
   },
   {
    "mls": "12567158",
@@ -429,7 +432,8 @@
      "lease": "Vacant, listed at $2,500",
      "pays": "None"
     }
-   ]
+   ],
+   "closeDate": "2026-08-19"
   },
   {
    "mls": "12534356",
@@ -510,7 +514,8 @@
      "lease": "Not disclosed",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-03-27"
   },
   {
    "mls": "12695664",
@@ -591,7 +596,8 @@
      "lease": "Month to month",
      "pays": "Electric,Gas,Heat"
     }
-   ]
+   ],
+   "closeDate": "2026-08-21"
   }
  ],
  "actives": [
@@ -837,7 +843,7 @@
   "Comps searched in two tiers: within 0.5 mile and 6 months first, then within 1 mile and 12 months. No renovated 3-flat sold in the closer tier, so the anchor and supporting comps are renovated 3-flats in Ukrainian Village 0.6 to 0.75 mile north.",
   "Six selected for unit count, renovation level, bedroom count, parking and distance; four competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
-  "Market change since sale: each sold comp is adjusted to today at 12.2% per year for West Town 2 to 4 unit buildings, prorated by months since the sale. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
+  "Market change since contract date: each sold comp is adjusted to today at 12.2% per year for West Town 2 to 4 unit buildings, prorated by months since each comp went under contract. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
   "The anchor and supporting comps are brick buildings on 30 ft lots in the Ukrainian Village core with more baths. The subject is frame with vinyl siding on a shorter 25x95 lot but has a newer, top-to-bottom renovation and an owner duplex-up. Net, the subject sits at or slightly below these comps.",
   "Condition assessed from listing remarks; no interior inspection of any property.",
   "Data from the MRED MLS via Repliers, pulled December 19, 2026."

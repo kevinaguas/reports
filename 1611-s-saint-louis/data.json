@@ -21,7 +21,8 @@
   "appreciation": {
    "rate": 0.059,
    "asOf": "2026-12-09",
-   "source": "MRED InfoSparks, median sale price of 2 to 4 unit buildings priced $229,000 and up in MLS area 8029 (North Lawndale), 12 months ending November 2026 vs. the prior 12 months (+5.9%)"
+   "source": "MRED InfoSparks, median sale price of 2 to 4 unit buildings priced $229,000 and up in MLS area 8029 (North Lawndale), 12 months ending November 2026 vs. the prior 12 months (+5.9%)",
+   "label": "2 to 4 unit buildings priced $229K and up in North Lawndale"
   }
  },
  "subject": {
@@ -92,7 +93,7 @@
    "mls": "12735939",
    "status": "Sold",
    "role": "Anchor comp",
-   "why": "Same street, two blocks north. Maintained, not rehabbed 2-flat, both units rented, sold this summer. Closest match on condition and location.",
+   "why": "Same street, two blocks north. Maintained, not rehabbed 2-flat, both units rented, under contract in late August. Closest match on condition and location.",
    "vs": "Similar",
    "address": "1418 S Saint Louis Avenue",
    "zip": "60623",
@@ -158,13 +159,14 @@
      "lease": "Lease through 04/27",
      "pays": "Electric,Gas"
     }
-   ]
+   ],
+   "closeDate": "2026-11-19"
   },
   {
    "mls": "12776244",
    "status": "Sold",
    "role": "Supporting",
-   "why": "Brick 2-flat with the same 3 bed / 1 bath per unit layout and in-unit laundry. Remodeled in 2022, sold in October.",
+   "why": "Brick 2-flat with the same 3 bed / 1 bath per unit layout and in-unit laundry. Remodeled in 2022, under contract in October.",
    "vs": "Slightly better",
    "address": "1428 S Sawyer Avenue",
    "zip": "60623",
@@ -228,7 +230,8 @@
      "lease": "Month to month",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-11-24"
   },
   {
    "mls": "12638087",
@@ -300,7 +303,8 @@
      "lease": "Month to month",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-10-08"
   },
   {
    "mls": "12538191",
@@ -372,7 +376,8 @@
      "lease": "",
      "pays": "Electric,Gas,Heat"
     }
-   ]
+   ],
+   "closeDate": "2026-03-31"
   },
   {
    "mls": "12692232",
@@ -441,7 +446,8 @@
      "lease": "",
      "pays": "All"
     }
-   ]
+   ],
+   "closeDate": "2026-10-02"
   },
   {
    "mls": "12683064",
@@ -513,7 +519,8 @@
      "lease": "",
      "pays": "None"
     }
-   ]
+   ],
+   "closeDate": "2026-07-17"
   },
   {
    "mls": "12627765",
@@ -585,7 +592,8 @@
      "lease": "",
      "pays": "None"
     }
-   ]
+   ],
+   "closeDate": "2026-08-10"
   }
  ],
  "actives": [
@@ -814,7 +822,7 @@
   "Closed sales of 2 to 4 unit income properties in ZIPs 60623 and 60624 with 4 to 8 bedrooms, December 2025 to December 2026: 189 sales reviewed.",
   "Seven selected for unit count, layout, condition, construction era, parking and distance; four competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant, owner-occupied or unreported units are excluded, so a partial figure understates the building's potential.",
-  "Market change since sale: each sold comp is adjusted to today using the 12-month change in median sale price for 2 to 4 unit buildings priced $229,000 and up in North Lawndale from MRED InfoSparks (+5.9% per year), prorated by months since the sale. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
+  "Market change since contract date: each sold comp is adjusted to today using the 12-month change in median sale price for 2 to 4 unit buildings priced $229,000 and up in North Lawndale from MRED InfoSparks (+5.9% per year), prorated by months since each comp went under contract. The value range comes from the anchor and supporting comps at their adjusted prices, so it rises or falls with the market.",
   "Condition assessed from listing remarks and photos; no interior inspection of any property.",
   "Data from the MRED MLS via Repliers, pulled December 9, 2026."
  ]
