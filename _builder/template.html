@@ -82,6 +82,10 @@ section.view.on{display:block}
 .tav-l{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#5577a6}
 .tav-v{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:#2f4f7a;line-height:1.2}
 .tav-c{font-size:12px;font-weight:500;color:#5577a6;text-align:right}
+.adjl{margin:6px 0 0 3px;padding:2px 0 0 12px;border-left:1px dashed #c4d3e8;font-size:12.5px;color:#5c6470}
+.adjl-h{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#8a94a3;margin-bottom:2px}
+.adjl-r{display:flex;justify-content:space-between;gap:10px;line-height:1.5}
+.adjl-r b{font-weight:600;color:#3d4550;white-space:nowrap}
 /* detail */
 #detail{position:fixed;inset:0;z-index:1500;background:rgba(20,26,34,.6);display:none;overflow-y:auto}
 #detail.on{display:block}
@@ -211,6 +215,9 @@ const r5 = v => Math.round(v / 5000) * 5000;
 const pctS = v => (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
 const chgTxt = x => x.soldPrice ? "<span class='" + (chg(x) >= 0 ? "up" : "down") + "'>" + pctS(chg(x)) + "</span> <span class='muted'>(" + Math.round(monthsSince(x)) + " mo)</span>" : "&ndash;";
 const HAS_ADJ = SOLD.some(c => (c.adjustments || []).length);
+const adjBreak = x => "<div class='adjl'><div class='adjl-h'>Adjusted from " + money(x.soldPrice) + " for</div>" +
+  "<div class='adjl-r'><span>Market change (" + Math.round(monthsSince(x)) + " mo, " + pctS(chg(x)) + ")</span><b>" + sMoney(Math.round(x.soldPrice * chg(x))) + "</b></div>" +
+  (x.adjustments || []).map(a => "<div class='adjl-r'><span>" + esc(a.label) + "</span><b>" + sMoney(a.amount) + "</b></div>").join("") + "</div>";
 const ADJ_LBL = HAS_ADJ ? "Adjusted value" : "Time-adjusted value";
 const CORE = SOLD.filter(c => c.role === "Anchor comp" || c.role === "Supporting");
 const V = {low: r5(Math.min(...CORE.map(adj))), high: r5(Math.max(...CORE.map(adj))), mid: Math.round(CORE.reduce((a, c) => a + adj(c), 0) / CORE.length)};
@@ -268,7 +275,7 @@ function card(x) {
     "<div style='display:flex;justify-content:space-between;align-items:center'>" + pill(x) + "<span class='lbl'>" + esc(x.role) + "</span></div>" +
     "<div class='p' style='margin-top:8px'>" + money(price(x)) + "</div><div style='font-weight:600'>" + x.n + ". " + esc(x.address) + "</div>" +
     "<div class='muted' style='font-size:14px;margin-top:4px'>" + sub + "</div>" +
-    (x.soldPrice ? "<div class='tav'><div><div class='tav-l'>" + ADJ_LBL + "</div><div class='tav-v'>" + money(adj(x)) + "</div></div><div class='tav-c'>" + pctS(chg(x)) + "<br>over " + Math.round(monthsSince(x)) + " mo" + ((x.adjustments || []).length ? "<br>" + adjList(x) : "") + "</div></div>" : "") +
+    (x.soldPrice ? "<div class='tav'><div><div class='tav-l'>" + ADJ_LBL + "</div><div class='tav-v'>" + money(adj(x)) + "</div></div></div>" + adjBreak(x) : "") +
     "<div class='muted' style='font-size:14px;margin-top:6px'>" + x.units + " units · " + x.beds + " bd / " + x.baths + " ba · " + esc(x.parking) + "</div>" +
     "<div style='font-size:14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)'>Existing rent-to-price ratio: " + rtpTxt(x, true) + "</div></div></div>";
 }

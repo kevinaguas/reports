@@ -188,11 +188,11 @@
    ],
    "adjustments": [
     {
-     "label": "Garden unit rehab (subject needs it)",
+     "label": "Garden unit rehab subject needs",
      "amount": -50000
     },
     {
-     "label": "Extra parking (6-car pad vs. 3 spaces)",
+     "label": "Bigger parking pad (6 cars vs. 3)",
      "amount": -5000
     }
    ],
@@ -253,7 +253,7 @@
    "closeDate": "2026-01-07",
    "adjustments": [
     {
-     "label": "Garden unit rehab (subject needs it)",
+     "label": "Garden unit rehab subject needs",
      "amount": -50000
     }
    ]
@@ -341,7 +341,7 @@
    "closeDate": "2026-09-04",
    "adjustments": [
     {
-     "label": "2-car garage (subject has outdoor parking)",
+     "label": "2-car garage subject lacks",
      "amount": -10000
     }
    ]
