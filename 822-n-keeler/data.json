@@ -199,6 +199,94 @@
    "closeDate": "2026-03-12"
   },
   {
+   "mls": "12508258",
+   "status": "Sold",
+   "role": "Supporting",
+   "vs": "Inferior",
+   "why": "Legal 3-flat a block west of the subject (0.2 mi), the closest legal 3-unit sale. Older, fairly maintained building needing cosmetic work, with smaller 2-bed units. Adjusted down $10K for its 2-car garage. Contract date is 13 months back (closed Dec 24, 2025), just past the 12-month window.",
+   "address": "833 N Keystone Avenue",
+   "zip": "60651",
+   "units": 3,
+   "type": "3 Flat",
+   "listPrice": 299500,
+   "originalPrice": 299500,
+   "soldPrice": 290000,
+   "soldDate": "2025-11-21",
+   "closeDate": "2025-12-24",
+   "listDate": "2025-10-31",
+   "dom": 22,
+   "beds": 6,
+   "baths": 3,
+   "year": null,
+   "exterior": "Brick",
+   "basement": "Finished, Exterior Entry, Full, Walk-Out Access",
+   "parking": "2-car garage",
+   "heating": "Natural Gas, Electric",
+   "lot": "29X125",
+   "taxes": 2895.78,
+   "taxYear": "2023",
+   "remarks": "Incredible investment opportunity in Chicago's rapidly growing Humboldt Park neighborhood! Legal 3-flat with solid bones and tons of potential-perfect for investors or owner-occupants looking to build equity in a hot area. The first and second-floor units feature beautiful hardwood floors, separate living and dining rooms, and enclosed porches-ideal for additional bedrooms, home offices, or storage. The basement unit offers ceramic tile flooring throughout, generous ceiling height, and a dedicated laundry room with washer/dryer hookups. Property includes a 2-car garage. Zoned as a legal 3-unit building, this home has been fairly-maintained by long-term owners who are now ready to retire. Some cosmetic updates and repairs are needed, making it a fantastic opportunity to add value in a neighborhood experiencing strong development and revitalization. Close to parks, schools, public transportation, shopping, and much more, don't miss your chance to invest in one of Chicago's most vibrant and evolving communities!",
+   "lat": 41.8964071,
+   "lon": -87.7270834,
+   "images": [
+    "mred/IMG-MRD12508258_0.jpg",
+    "mred/IMG-MRD12508258_1.jpg",
+    "mred/IMG-MRD12508258_2.jpg",
+    "mred/IMG-MRD12508258_3.jpg",
+    "mred/IMG-MRD12508258_4.jpg",
+    "mred/IMG-MRD12508258_5.jpg",
+    "mred/IMG-MRD12508258_6.jpg",
+    "mred/IMG-MRD12508258_7.jpg",
+    "mred/IMG-MRD12508258_8.jpg",
+    "mred/IMG-MRD12508258_9.jpg",
+    "mred/IMG-MRD12508258_10.jpg",
+    "mred/IMG-MRD12508258_11.jpg",
+    "mred/IMG-MRD12508258_12.jpg",
+    "mred/IMG-MRD12508258_13.jpg",
+    "mred/IMG-MRD12508258_14.jpg",
+    "mred/IMG-MRD12508258_15.jpg",
+    "mred/IMG-MRD12508258_16.jpg",
+    "mred/IMG-MRD12508258_17.jpg",
+    "mred/IMG-MRD12508258_18.jpg",
+    "mred/IMG-MRD12508258_19.jpg"
+   ],
+   "unitRows": [
+    {
+     "unit": "Unit 1 (floor 1)",
+     "beds": 2,
+     "baths": 1,
+     "sqft": null,
+     "rent": null,
+     "lease": "Not disclosed",
+     "pays": "All"
+    },
+    {
+     "unit": "Unit 2 (floor 2)",
+     "beds": 2,
+     "baths": 1,
+     "sqft": null,
+     "rent": null,
+     "lease": "Not disclosed",
+     "pays": "All"
+    },
+    {
+     "unit": "Unit 3 (basement)",
+     "beds": 2,
+     "baths": 1,
+     "sqft": null,
+     "rent": 950,
+     "lease": "Month to month",
+     "pays": "All"
+    }
+   ],
+   "adjustments": [
+    {
+     "label": "2-car garage subject lacks",
+     "amount": -10000
+    }
+   ]
+  },
+  {
    "mls": "12538280",
    "status": "Sold",
    "role": "Supporting",
@@ -467,8 +555,9 @@
  "method": [
   "Closed sales of 2 to 4 unit income properties within 1 mile of the subject, December 2025 to December 2026: 90 sales reviewed (14 three-unit and 5 four-unit buildings).",
   "Primary tier is within 0.5 mile and sold in the last 6 months; only one 3-unit sale qualified, so the anchor and one supporting comp come from the expanded tier (within 1 mile, last 12 months). Sales east of Pulaski Road are weighed knowing buyers often price that side higher.",
-  "Feature adjustments: 4920 W Iowa and 321 N Avers had all 3 units finished at sale, so each is reduced $50,000 for the garden unit rehab the subject needs. 4920 W Iowa is also reduced $5,000 for a 6-car parking pad vs. the subject's 3 spaces, and 830 N Springfield $10,000 for a 2-car garage the subject lacks. These are estimates, not contractor bids or paired-sale studies.",
-  "Only legal 3-unit buildings used (exact unit-count match). Buildings listed as 3 units but marketed as a 2-flat plus garden unit were excluded. Three selected for condition, construction, parking and distance; three competing listings shown for context.",
+  "833 N Keystone went under contract in November 2025, just outside the 12-month window, but is included as the closest legal 3-unit sale (0.2 mile).",
+  "Feature adjustments: 4920 W Iowa and 321 N Avers had all 3 units finished at sale, so each is reduced $50,000 for the garden unit rehab the subject needs. 4920 W Iowa is also reduced $5,000 for a 6-car parking pad vs. the subject's 3 spaces, and 830 N Springfield and 833 N Keystone $10,000 each for a 2-car garage the subject lacks. These are estimates, not contractor bids or paired-sale studies.",
+  "Only legal 3-unit buildings used (exact unit-count match). Buildings listed as 3 units but marketed as a 2-flat plus garden unit were excluded. Four selected for condition, construction, parking and distance; three competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
   "Market change since sale: each sold comp is adjusted to today using the 12-month change in median sale price for resale 2 to 4 unit buildings (all price ranges) in Humboldt Park, MLS area 8023, from MRED InfoSparks (+9.2% per year, 12 months ending November 2026), prorated by months since the contract date. The value range comes from the comps at their adjusted prices, so it rises or falls with the market.",
   "Condition assessed from listing remarks; no interior inspection of any property.",
