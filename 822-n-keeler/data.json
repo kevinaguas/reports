@@ -19,10 +19,10 @@
    "countWide": 53
   },
   "appreciation": {
-   "rate": 0.138,
+   "rate": 0.092,
    "asOf": "2026-12-23",
-   "label": "2 to 4 unit buildings in the area",
-   "source": "+13.8% per year market increase for 2 to 4 unit buildings, provided by the agent"
+   "label": "resale 2 to 4 unit buildings in Humboldt Park (MLS area 8023)",
+   "source": "MRED InfoSparks, median sale price of resale 2 to 4 unit buildings, all price ranges, in MLS area 8023 (Humboldt Park), 12 months ending November 2026 vs. the prior 12 months (+9.2%)"
   }
  },
  "subject": {
@@ -460,7 +460,7 @@
   "Feature adjustment: 4920 W Iowa and 321 N Avers had all 3 units finished at sale, so each is reduced $50,000 for the garden unit rehab the subject needs. This is an estimate, not a contractor bid.",
   "Only legal 3-unit buildings used (exact unit-count match). Buildings listed as 3 units but marketed as a 2-flat plus garden unit were excluded. Three selected for condition, construction, parking and distance; three competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
-  "Market change since sale: each sold comp is adjusted to today at +13.8% per year (market increase provided by the agent), prorated by months since the contract date. The value range comes from the comps at their adjusted prices, so it rises or falls with the market.",
+  "Market change since sale: each sold comp is adjusted to today using the 12-month change in median sale price for resale 2 to 4 unit buildings (all price ranges) in Humboldt Park, MLS area 8023, from MRED InfoSparks (+9.2% per year, 12 months ending November 2026), prorated by months since the contract date. The value range comes from the comps at their adjusted prices, so it rises or falls with the market.",
   "Condition assessed from listing remarks; no interior inspection of any property.",
   "Data from the MRED MLS via Repliers, pulled December 22, 2026."
  ]
