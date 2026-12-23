@@ -40,7 +40,9 @@ section.view.on{display:block}
 .lbl{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 .muted{color:var(--muted)}
 .value-card{background:var(--ink);color:#fff;border:none}
-.value-card .lbl{color:#c9cfd6}
+.value-card .lbl{color:#c9cfd6;font-size:15px}
+.value-card .ml{margin-top:10px;color:#c9cfd6;font-size:16px}
+.value-card .ml b{color:var(--orange2);font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
 .value-card .big{color:#fff;font-size:48px}
 .range{position:relative;height:120px;margin:16px 0 8px}
 .range .bar{position:absolute;left:0;right:0;top:54px;height:6px;background:#d8d2c6;border-radius:3px}
@@ -134,7 +136,7 @@ footer{background:var(--ink);color:#c9cfd6;font-size:13px;padding:24px 0}
 <main class="wrap">
 <section class="view" id="v-overview">
  <div class="grid g3" style="margin-bottom:16px">
-  <div class="card value-card"><div class="lbl">Supported value</div><div class="big" id="vRange"></div><div style="margin-top:8px;color:#c9cfd6">Most likely <b style="color:#fff" id="vMid"></b></div><div id="vAdjNote" style="margin-top:6px;color:#c9cfd6;font-size:13px"></div></div>
+  <div class="card value-card"><div class="lbl">Supported value range</div><div class="big" id="vRange"></div><div class="ml">Most likely <b id="vMid"></b></div><div id="vAdjNote" style="margin-top:6px;color:#c9cfd6;font-size:13px"></div></div>
   <div class="card"><div class="lbl" id="vListLbl">List price</div><div class="big" id="vList"></div><div class="muted" id="vListNote" style="margin-top:8px"></div></div>
   <div class="card"><div class="lbl">Neighborhood median</div><div class="big" id="vMed"></div><div class="muted" id="vMedNote" style="margin-top:8px"></div></div>
  </div>
