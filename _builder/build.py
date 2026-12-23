@@ -15,8 +15,10 @@ data.json keys:
             (value range and most-likely value come from Anchor + Supporting, time-adjusted)
   actives:  competing listings; status "Active" | "Under contract"
   method:   list of strings for the About page
+Dates: soldDate is the CONTRACT date (Repliers soldDate = raw.PurchaseContractDate) and drives the market
+  adjustment; closeDate is the actual closing (raw.CloseDate), shown as "Sold". Without closeDate, soldDate is shown.
 Each listing: mls, status, role, why, vs, address, zip, units, type, listPrice, originalPrice,
-  soldPrice, soldDate, listDate, dom, beds, baths, year, exterior, basement, parking, heating, lot,
+  soldPrice, soldDate, closeDate, listDate, dom, beds, baths, year, exterior, basement, parking, heating, lot,
   taxes, taxYear, remarks, lat, lon, images[] (Repliers paths like "mred/IMG-...jpg"),
   unitRows[] {unit, beds, baths, sqft, rent, lease, pays}, optional extraUnitNote, taxNote, showing.
   Subject only: gardenUnit (true adds "+ garden in-law" to the Units line; extraUnitNote alone does not),
