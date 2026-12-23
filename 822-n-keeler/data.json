@@ -354,7 +354,7 @@
    "mls": "12598133",
    "status": "Sold",
    "role": "Supporting",
-   "why": "Closest 3-unit sale, about 0.4 mi east on the Chicago Ave stretch, sold $40K under list after 110 days. Built 1903 and in rough shape vs. the subject's 2000 build, so it marks the low end. Adjusted down $10K for its 2-car garage.",
+   "why": "Closest 3-unit sale, about 0.4 mi east on the Chicago Ave stretch, sold $40K under list after 110 days. Built 1903 and in rough shape vs. the subject's 2000 build, so it marks the low end. Adjusted down $10K for its 2-car garage and up $10K for its one 2-bed unit.",
    "vs": "Inferior",
    "address": "830 N Springfield Avenue",
    "zip": "60651",
@@ -435,6 +435,10 @@
     {
      "label": "2-car garage subject lacks",
      "amount": -10000
+    },
+    {
+     "label": "One smaller unit (2-bed vs. subject 3-bed)",
+     "amount": 10000
     }
    ]
   }
@@ -560,7 +564,7 @@
   "Closed sales of 2 to 4 unit income properties within 1 mile of the subject, December 2025 to December 2026: 90 sales reviewed (14 three-unit and 5 four-unit buildings).",
   "Primary tier is within 0.5 mile and sold in the last 6 months; only one 3-unit sale qualified, so the anchor and one supporting comp come from the expanded tier (within 1 mile, last 12 months). Sales east of Pulaski Road are weighed knowing buyers often price that side higher.",
   "833 N Keystone went under contract in November 2025, just outside the 12-month window, but is included as the closest legal 3-unit sale (0.2 mile).",
-  "Feature adjustments: 4920 W Iowa and 321 N Avers had all 3 units finished at sale, so each is reduced $50,000 for the garden unit rehab the subject needs. 4920 W Iowa is also reduced $5,000 for a 6-car parking pad vs. the subject's 3 spaces, and 830 N Springfield and 833 N Keystone $10,000 each for a 2-car garage the subject lacks; 833 N Keystone is also raised $30,000 ($10,000 per unit) because its units are 2-bed vs. the subject's 3-bed units. These are estimates, not contractor bids or paired-sale studies.",
+  "Feature adjustments: 4920 W Iowa and 321 N Avers had all 3 units finished at sale, so each is reduced $50,000 for the garden unit rehab the subject needs. 4920 W Iowa is also reduced $5,000 for a 6-car parking pad vs. the subject's 3 spaces, and 830 N Springfield and 833 N Keystone $10,000 each for a 2-car garage the subject lacks; 833 N Keystone is also raised $30,000 ($10,000 per unit) because its units are 2-bed vs. the subject's 3-bed units, and 830 N Springfield is raised $10,000 for its one 2-bed unit. These are estimates, not contractor bids or paired-sale studies.",
   "Only legal 3-unit buildings used (exact unit-count match). Buildings listed as 3 units but marketed as a 2-flat plus garden unit were excluded. Four selected for condition, construction, parking and distance; three competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
   "Market change since sale: each sold comp is adjusted to today using the 12-month change in median sale price for resale 2 to 4 unit buildings (all price ranges) in Humboldt Park, MLS area 8023, from MRED InfoSparks (+9.2% per year, 12 months ending November 2026), prorated by months since the contract date. The value range comes from the comps at their adjusted prices, so it rises or falls with the market.",
