@@ -21,7 +21,7 @@
   "appreciation": {
    "rate": 0.092,
    "asOf": "2026-12-23",
-   "label": "resale 2 to 4 unit buildings in Humboldt Park (MLS area 8023)",
+   "label": "resale 2 to 4 unit buildings in Humboldt Park, MLS area 8023",
    "source": "MRED InfoSparks, median sale price of resale 2 to 4 unit buildings, all price ranges, in MLS area 8023 (Humboldt Park), 12 months ending November 2026 vs. the prior 12 months (+9.2%)"
   }
  },
@@ -188,7 +188,7 @@
    ],
    "adjustments": [
     {
-     "label": "Garden unit rehab subject needs",
+     "label": "Garden unit rehab",
      "amount": -50000
     },
     {
@@ -345,7 +345,7 @@
    "closeDate": "2026-01-07",
    "adjustments": [
     {
-     "label": "Garden unit rehab subject needs",
+     "label": "Garden unit rehab",
      "amount": -50000
     }
    ]
