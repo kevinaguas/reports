@@ -198,7 +198,7 @@
    "mls": "12538280",
    "status": "Sold",
    "role": "Supporting",
-   "why": "Legal 3-unit brick building with 2 of 3 units vacant at sale, about 0.8 mi east (east of Pulaski). Closest to the subject's partly vacant setup.",
+   "why": "Legal 3-unit brick building, about 0.8 mi east (east of Pulaski), all 3 units finished. Adjusted down $50K for the garden unit rehab the subject still needs.",
    "vs": "Similar",
    "address": "321 N Avers Avenue",
    "zip": "60624",
@@ -246,7 +246,13 @@
     "mred/IMG-MRD12538280_19.jpg"
    ],
    "unitRows": [],
-   "closeDate": "2026-01-07"
+   "closeDate": "2026-01-07",
+   "adjustments": [
+    {
+     "label": "Garden unit rehab (subject needs it)",
+     "amount": -50000
+    }
+   ]
   },
   {
    "mls": "12598133",
@@ -451,7 +457,7 @@
  "method": [
   "Closed sales of 2 to 4 unit income properties within 1 mile of the subject, December 2025 to December 2026: 90 sales reviewed (14 three-unit and 5 four-unit buildings).",
   "Primary tier is within 0.5 mile and sold in the last 6 months; only one 3-unit sale qualified, so the anchor and one supporting comp come from the expanded tier (within 1 mile, last 12 months). Sales east of Pulaski Road are weighed knowing buyers often price that side higher.",
-  "Feature adjustment: the anchor comp (4920 W Iowa) was fully rent-ready at sale, so it is reduced $50,000 for the garden unit rehab the subject needs. This is an estimate, not a contractor bid.",
+  "Feature adjustment: 4920 W Iowa and 321 N Avers had all 3 units finished at sale, so each is reduced $50,000 for the garden unit rehab the subject needs. This is an estimate, not a contractor bid.",
   "Only legal 3-unit buildings used (exact unit-count match). Buildings listed as 3 units but marketed as a 2-flat plus garden unit were excluded. Three selected for condition, construction, parking and distance; three competing listings shown for context.",
   "Existing rent-to-price ratio uses the monthly rents the listing agent reported in the MLS, divided by the sold price (or list price for active listings). Vacant or unreported units are excluded, so a partial figure understates the building's potential.",
   "Market change since sale: not applied in this version. Comps are shown at their actual sold prices, so older sales may understate today's value slightly.",
