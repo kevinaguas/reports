@@ -1,0 +1,153 @@
+{
+ "note": "Custom page: index.html is hand-built. Do not run _builder/build.py on this slug, it would overwrite it.",
+ "report": {
+  "slug": "822-n-keeler-arv",
+  "title": "822 N Keeler Ave (ARV)",
+  "prepared": "December 23, 2026",
+  "preparedFor": "",
+  "agent": {
+   "name": "Kevin Waters",
+   "team": "The Axon Group",
+   "brokerage": "eXp Realty",
+   "email": "kevin@househackusa.com"
+  },
+  "market": {
+   "medianNear": 531574,
+   "countNear": 10,
+   "radiusNear": "about 0.6 mile",
+   "medianDom": 24,
+   "medianWide": 485000,
+   "countWide": 53
+  },
+  "appreciation": {
+   "rate": 0.092,
+   "asOf": "2026-12-23",
+   "label": "resale 2 to 4 unit buildings in Humboldt Park, MLS area 8023",
+   "source": "MRED InfoSparks, median sale price of resale 2 to 4 unit buildings, all price ranges, in MLS area 8023 (Humboldt Park), 12 months ending November 2026 vs. the prior 12 months (+9.2%)"
+  }
+ },
+ "subject": {
+  "mls": "12814479",
+  "status": "Active",
+  "role": "Subject",
+  "address": "822 N Keeler Avenue",
+  "zip": "60651",
+  "units": 3,
+  "type": "3 Flat",
+  "listPrice": 399000,
+  "beds": 9,
+  "baths": 4,
+  "year": "2000",
+  "exterior": "Brick",
+  "lot": "25X125",
+  "parking": "Gated rear parking (3 spaces)",
+  "lat": 41.8960094,
+  "lon": -87.7313287,
+  "unitsLabel": "3 units, value after full renovation",
+  "unitRows": [
+   {
+    "unit": "Unit 1 (garden, floor 1)",
+    "beds": 3,
+    "baths": 1,
+    "rent": null
+   },
+   {
+    "unit": "Unit 2 (floor 2)",
+    "beds": 3,
+    "baths": 1,
+    "rent": 1300
+   },
+   {
+    "unit": "Unit 3 (floor 3, duplex-up)",
+    "beds": 3,
+    "baths": 2,
+    "rent": 1300
+   }
+  ]
+ },
+ "sold": [
+  {
+   "address": "653 N Lawndale Avenue",
+   "mls": "12456158",
+   "status": "Sold",
+   "role": "Anchor comp",
+   "units": 3,
+   "soldPrice": 565000,
+   "soldDate": "2025-09-02",
+   "closeDate": "2026-01-22",
+   "adjustments": [
+    {
+     "label": "Feature and condition differences",
+     "amount": 5000
+    },
+    {
+     "label": "Location, west of Pulaski (15%)",
+     "amount": -95690
+    }
+   ]
+  },
+  {
+   "address": "735 N Hamlin Avenue",
+   "mls": "12547653",
+   "status": "Sold",
+   "role": "Supporting",
+   "units": 3,
+   "soldPrice": 615750,
+   "soldDate": "2026-03-30",
+   "closeDate": "2026-03-30",
+   "adjustments": [
+    {
+     "label": "Feature and condition differences",
+     "amount": -15000
+    },
+    {
+     "label": "Location, west of Pulaski (15%)",
+     "amount": -96352
+    }
+   ],
+   "note": "Sale price and closing date supplied by agent; MLS listing shows terminated. Confirm."
+  },
+  {
+   "address": "1106 N Hamlin Avenue",
+   "mls": "12392374",
+   "status": "Sold",
+   "role": "Supporting",
+   "units": 3,
+   "soldPrice": 510000,
+   "soldDate": "2025-10-01",
+   "closeDate": "2026-02-10",
+   "adjustments": [
+    {
+     "label": "Feature and condition differences",
+     "amount": 20000
+    },
+    {
+     "label": "Location, west of Pulaski (15%)",
+     "amount": -88138
+    }
+   ]
+  },
+  {
+   "address": "3849 W Maypole Avenue",
+   "mls": "12465223",
+   "status": "Sold",
+   "role": "Supporting",
+   "units": 3,
+   "soldPrice": 492500,
+   "soldDate": "2025-10-30",
+   "closeDate": "2026-01-23",
+   "adjustments": [
+    {
+     "label": "Feature and condition differences",
+     "amount": 25000
+    },
+    {
+     "label": "Location, west of Pulaski (15%)",
+     "amount": -85427
+    }
+   ]
+  }
+ ],
+ "actives": [],
+ "method": []
+}
